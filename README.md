@@ -6,7 +6,7 @@ source bin/activate
 
 Update pip and install requirements
 ```
-pip install --update pip
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
