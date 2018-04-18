@@ -1,0 +1,15 @@
+---
+
+- name: Network Getting Started First Playbook
+  hosts: vmx
+  gather_facts: false
+  tasks:
+
+    - name: show bgp summary
+      junos_command:
+        commands: show bgp summary
+        display: xml
+      when: ansible_network_os == 'junos'
+      register: _
+
+    - debug: msg="{{ _ }}"

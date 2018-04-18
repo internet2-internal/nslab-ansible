@@ -1,0 +1,14 @@
+---
+
+- name: Network Getting Started First Playbook
+  hosts: vmx
+  gather_facts: false
+  tasks:
+
+    - name: Get config for JunOS devices
+      junos_facts:
+      when: ansible_network_os == 'junos'
+      register: results
+
+    - name: Display facts
+      debug: var=results

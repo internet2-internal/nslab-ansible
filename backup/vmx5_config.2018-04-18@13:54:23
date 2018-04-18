@@ -1,0 +1,86 @@
+set version 15.1F6.9
+set system host-name nslab-vmx5
+set system root-authentication encrypted-password "$5$dtzjbbOB$kRjqCbWTMGPGR182yFSH/yD1dUEt7uKn1DHEaQUWgt6"
+set system login user rancid uid 2000
+set system login user rancid class super-user
+set system login user rancid authentication encrypted-password "$1$l62TnvVE$VWpKyk9XfHOP1FqIqFn2L1"
+set system login user salt uid 2001
+set system login user salt class super-user
+set system login user salt authentication ssh-rsa "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCjxY2hLZ+ju5wdK4GYNhKGgnS8EWLBoEVpo+xQkhDzkTiBx3HGAnmARcVV0B9MqrHZl1omdnirJeygWzVbVY4yPUqGgEcUsTTq9fvK4AjTwtaoB5txAosaOnZq0zewmuZ6EMi6E3RND6A3FGXkf1Il2jg3I8k/dGqdyFI80B7sWy90fk+EqsGMPxVc+l5vAtY2jm84ellxxzBsulxfCSKPH86hZ1GqZ8A1ZBWITu15NjQw0aGssSYGMMTa1T8eFyY4hHWqqdwgOlODg9mZwwP1JdJH79SRoTOjqGGixuAFDGAgH3fNX6u8wTmYya/z7WXH6B2XwiiaZYdcyEbMLPZt"
+set system services ssh protocol-version v2
+set system services netconf ssh
+set system syslog user * any emergency
+set system syslog user * match "!(.*Scheduler Oinker*.|.*Frame *.|.*ms without yielding*.);"
+set system syslog file messages any any
+set system syslog file messages authorization info
+set system syslog file messages match "!(.*Scheduler Oinker*.|.*Frame *.|.*ms without yielding*.);"
+set system syslog file interactive-commands interactive-commands any
+set system ntp server 132.163.97.4
+deactivate system ntp server 132.163.97.4
+set system ntp server 10.39.8.14
+deactivate system ntp server 10.39.8.14
+set system ntp server 129.6.15.29
+deactivate system ntp server 129.6.15.29
+set system ntp server 10.39.8.10
+deactivate system ntp server 10.39.8.10
+set system ntp server 163.253.39.173
+set chassis fpc 0 lite-mode
+set interfaces ge-0/0/0 description "1000BaseT to nslab-vmx4 ge-0/0/1"
+set interfaces ge-0/0/0 unit 0 family inet address 10.39.9.31/31
+set interfaces ge-0/0/0 unit 0 family iso
+set interfaces ge-0/0/0 unit 0 family mpls
+set interfaces ge-0/0/1 description "1000BaseT to nslab-vmx6 ge-0/0/0"
+set interfaces ge-0/0/1 unit 0 family inet address 10.39.9.32/31
+set interfaces ge-0/0/1 unit 0 family iso
+set interfaces ge-0/0/1 unit 0 family mpls
+set interfaces ge-0/0/2 description "1000BaseT to nslab-vmx2:ge-0/0/2"
+set interfaces ge-0/0/2 unit 0 family inet address 10.39.9.37/31
+set interfaces ge-0/0/2 unit 0 family iso
+set interfaces fxp0 unit 0 family inet address 10.39.0.26/20
+set interfaces lo0 unit 0 family inet address 10.39.8.14/32
+set interfaces lo0 unit 0 family iso address 49.0000.0100.3900.8014.00
+set interfaces lo0 unit 4 family inet filter input loopback-strict-in
+set interfaces lo0 unit 4 family inet address 5.5.5.5/32
+set snmp community public authorization read-only
+set routing-options static route 0.0.0.0/0 next-hop 10.39.0.1
+set routing-options static route 0.0.0.0/0 no-readvertise
+set routing-options static route 0.0.0.0/0 preference 255
+set routing-options autonomous-system 65150
+set protocols rsvp interface ge-0/0/0.0
+set protocols rsvp interface ge-0/0/1.0
+set protocols mpls label-switched-path vmx5-to-vmx4 to 10.39.8.13
+set protocols mpls label-switched-path vmx5-to-vmx6 to 10.39.8.15
+set protocols mpls interface all
+set protocols bgp log-updown
+set protocols bgp group INTERNET2 type internal
+set protocols bgp group INTERNET2 local-address 10.39.8.14
+set protocols bgp group INTERNET2 family inet any
+set protocols bgp group INTERNET2 family inet-vpn unicast
+set protocols bgp group INTERNET2 family inet6-vpn unicast
+set protocols bgp group INTERNET2 peer-as 65150
+set protocols bgp group INTERNET2 neighbor 10.39.8.15
+set protocols bgp group INTERNET2 neighbor 10.39.8.13
+set protocols bgp group INTERNET2 neighbor 10.39.8.10
+set protocols bgp group INTERNET2 neighbor 10.39.8.12
+set protocols isis reference-bandwidth 1000g
+set protocols isis level 1 disable
+set protocols isis level 2 wide-metrics-only
+set protocols isis interface ge-0/0/0.0
+set protocols isis interface ge-0/0/1.0
+set protocols isis interface ge-0/0/2.0
+set protocols isis interface lo0.0
+set protocols lldp port-id-subtype interface-name
+set protocols lldp interface all
+set firewall family inet filter loopback-strict-in term lsp-ping-discard from port 3503
+set firewall family inet filter loopback-strict-in term lsp-ping-discard then count lsp-ping-discard
+set firewall family inet filter loopback-strict-in term lsp-ping-discard then log
+set firewall family inet filter loopback-strict-in term lsp-ping-discard then discard
+set firewall family inet filter loopback-strict-out term block-nist from address 129.6.15.29/32
+set firewall family inet filter loopback-strict-out term block-nist then count nist
+set firewall family inet filter loopback-strict-out term block-nist then discard
+set firewall family inet filter loopback-strict-out term accept then accept
+set routing-instances NTP instance-type vrf
+set routing-instances NTP interface lo0.4
+set routing-instances NTP route-distinguisher 10.39.8.14:123
+set routing-instances NTP vrf-target target:123:123
+set routing-instances NTP vrf-table-label
