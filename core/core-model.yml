@@ -1,0 +1,46 @@
+---
+
+common:
+  bgp_asn: 65000
+
+nodes:
+  - name: ansible-vmx1
+    mgmt: 10.39.0.41
+    rid: 10.39.8.41
+
+  - name: ansible-vmx2
+    mgmt: 10.39.0.42
+    rid: 10.39.8.42
+    
+  - name: ansible-vmx3
+    mgmt: 10.39.0.43
+    rid: 10.39.8.43
+
+  - name: ansible-vmx4
+    mgmt: 10.39.0.44
+    rid: 10.39.8.44
+
+links:
+  - {left: ansible-vmx1, left_port: ge-0/0/0, left_ip: 172.10.12.1,
+      right: ansible-vmx2, right_port: ge-0/0/0, right_ip: 172.10.12.2, cost: 10 }
+
+  - {left: ansible-vmx1, left_port: ge-0/0/1, left_ip: 172.10.13.1,
+      right: ansible-vmx3, right_port: ge-0/0/0, right_ip: 172.10.13.3, cost: 10 }
+
+  - {left: ansible-vmx2, left_port: ge-0/0/1, left_ip: 172.10.23.2,
+      right: ansible-vmx3, right_port: ge-0/0/1, right_ip: 172.10.23.3, cost: 10 }
+
+  - {left: ansible-vmx1, left_port: ge-0/0/2, left_ip: 172.10.14.1, vlan: 40,
+      right: ansible-vmx4, right_port: ge-0/0/0, right_ip: 172.10.14.4, cost: 10 }
+
+bgp:
+  rr: [10.39.8.41]
+  clients: [10.39.8.42, 10.39.8.43, 10.39.8.44]
+  af:
+    - inet
+    - inet-vpn
+
+ospf:
+  area: 0
+  network: p2p
+

@@ -1,5 +1,5 @@
 ---
-ansible_connection: netconf
+ansible_connection: network_cli
 ansible_network_os: junos
 ansible_user: salt
 ansible_ssh_private_key_file: /srv/salt/ssh/id_rsa
