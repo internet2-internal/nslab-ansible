@@ -30,7 +30,7 @@ links:
   - {left: ansible-vmx2, left_port: ge-0/0/1, left_ip: 172.10.23.2,
       right: ansible-vmx3, right_port: ge-0/0/1, right_ip: 172.10.23.3, cost: 10 }
 
-  - {left: ansible-vmx1, left_port: ge-0/0/2, left_ip: 172.10.14.1, vlan: 40,
+  - {left: ansible-vmx1, left_port: ge-0/0/2, left_ip: 172.10.14.1,
       right: ansible-vmx4, right_port: ge-0/0/0, right_ip: 172.10.14.4, cost: 10 }
 
 bgp:

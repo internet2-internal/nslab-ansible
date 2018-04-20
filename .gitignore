@@ -100,3 +100,5 @@ pip-selfcheck.json
 
 # Rope project settings
 .ropeproject
+*.retry
+*.swp

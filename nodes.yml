@@ -15,7 +15,7 @@ nodes:
     links:
       ge-0/0/0.0: { ip: 172.10.12.1, remote: ansible-vmx2 , cost: 10 , vlan: 0}
       ge-0/0/1.0: { ip: 172.10.13.1, remote: ansible-vmx3 , cost: 10 , vlan: 0}
-      ge-0/0/2.40: { ip: 172.10.14.1, remote: ansible-vmx4 , cost: 10 , vlan: 40}
+      ge-0/0/2.0: { ip: 172.10.14.1, remote: ansible-vmx4 , cost: 10 , vlan: 0}
     bgp:
        ibgp:
          rr: true
@@ -68,7 +68,7 @@ nodes:
     mgmt: 10.39.0.44
     rid:  10.39.8.44
     links:
-      ge-0/0/0.40: { ip: 172.10.14.4, remote: ansible-vmx1 , cost: 10 , vlan: 40}
+      ge-0/0/0.0: { ip: 172.10.14.4, remote: ansible-vmx1 , cost: 10 , vlan: 0}
     bgp:
        ibgp:
          peers:
