@@ -13,11 +13,18 @@
 ## Second Play
 - name: Generate Configuration for all routers
   gather_facts: no
-  connection: local
+#  connection: local
   hosts: all
   tags: [ template ]
   tasks:
     - include_vars: "./nodes.yml"
+    - name: Get facts for napalm_os_version
+      napalm_get_facts:
+        hostname: "{{ ansible_host }}"
+        username: "{{ ansible_user }}"
+        dev_os: "{{ ansible_network_os }}"
+        optional_args:
+          key_file: "{{ ansible_ssh_private_key_file }}"
     - name: create the directory for the configuration
       file: path=core_config  state=directory
       run_once: true
@@ -46,5 +53,6 @@
           key_file: "{{ ansible_ssh_private_key_file }}"
         config_file: core_config/{{inventory_hostname}}-config.txt
         commit_changes: "{{commit}}"
+        replace_config: "{{replace_config|default('0')}}"
         diff_file: diff/{{inventory_hostname}}-diff.txt
       when: "inventory_hostname in nodes.keys()"

@@ -15,4 +15,5 @@
       register: results
 
     - name: Display facts
-      debug: var=results
+      debug: 
+        var: "napalm_os_version"

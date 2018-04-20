@@ -1,4 +1,5 @@
 
+version 15.1F6.9
 system {
     host-name ansible-vmx1;
     no-redirects;
@@ -75,7 +76,7 @@ interfaces {
         description "OOB to MGMT Network";
         unit 0 {
             family inet {
-                address 10.39.0.41/24;
+                address 10.39.0.41/20;
             }
         }
     }
