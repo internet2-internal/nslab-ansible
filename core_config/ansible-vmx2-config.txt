@@ -22,7 +22,7 @@ system {
             ssh;
             traceoptions {
                 file nc.txt size 1m world-readable;
-                flag incoming;
+                flag all;
             }
         }
     }
@@ -47,6 +47,8 @@ interfaces {
             family inet {
                 address 172.10.12.2/24
             }
+            family mpls;
+            family iso;
         }
     }
    
@@ -56,6 +58,30 @@ interfaces {
             family inet {
                 address 172.10.23.2/24
             }
+            family mpls;
+            family iso;
+        }
+    }
+   
+    ge-0/0/2 {
+        description "ansible-vmx4"
+        unit 0 {
+            family inet {
+                address 172.10.24.2/24
+            }
+            family mpls;
+            family iso;
+        }
+    }
+   
+    ge-0/0/3 {
+        description "ansible-veos5"
+        unit 0 {
+            family inet {
+                address 172.10.25.2/24
+            }
+            family mpls;
+            family iso;
         }
     }
    
@@ -72,6 +98,10 @@ interfaces {
             family inet {
                 address 10.39.8.42/32;
             }
+            family iso {
+                address 49.0001.0010.0100.1002.00;
+            }
+            
         }
     }
 }
@@ -101,37 +131,54 @@ protocols {
             neighbor 10.39.8.41;
         }
     }
-    ospf {
-        area 0 {
-            interface ge-0/0/0.0 {
-                interface-type p2p;
-                metric 10;
+    isis {
+        no-ipv6-routing;
+        source-packet-routing {
+            node-segment {
+                ipv4-index 20;
             }
-            interface ge-0/0/1.0 {
-                interface-type p2p;
-                metric 10;
-            }
-            interface lo0.0 {
-                passive;
-            }
+        }
+        level 1 disable;
+        interface ge-0/0/0.0 {
+            point-to-point;
+        }
+        interface ge-0/0/1.0 {
+            point-to-point;
+        }
+        interface ge-0/0/2.0 {
+            point-to-point;
+        }
+        interface ge-0/0/3.0 {
+            point-to-point;
+        }
+        interface lo0.0 {
+            passive;
         }
     }
     ldp {
         interface ge-0/0/0.0;
         interface ge-0/0/1.0;
+        interface ge-0/0/2.0;
+        interface ge-0/0/3.0;
         interface lo0.0;
     }
     rsvp {
         interface ge-0/0/0.0;
         interface ge-0/0/1.0;
+        interface ge-0/0/2.0;
+        interface ge-0/0/3.0;
     }
     mpls {
         interface ge-0/0/0.0;
         interface ge-0/0/1.0;
+        interface ge-0/0/2.0;
+        interface ge-0/0/3.0;
     }
     lldp {
         interface ge-0/0/0;
         interface ge-0/0/1;
+        interface ge-0/0/2;
+        interface ge-0/0/3;
     }
 }
 policy-options {

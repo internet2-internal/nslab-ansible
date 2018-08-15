@@ -1,11 +1,18 @@
 ---
 
 - name: Network Getting Started First Playbook
-  hosts: vmx
+  hosts: all
   gather_facts: false
   tasks:
+    - name: Gather facts (eos)
+      eos_facts:
+      when: ansible_network_os == 'eos'
+      register: results
 
-    - name: Get config for JunOS devices
+    - name: Display facts
+      debug: var=results
+
+    - name: Gather facts (junos)
       junos_facts:
       when: ansible_network_os == 'junos'
       register: results

@@ -5,7 +5,7 @@
 ###         System configuration            ######
 **************************************************
     #}
-version {{napalm_os_version}}
+version {{ansible_net_version}}
 system {
     host-name {{inventory_hostname}};
     no-redirects;
@@ -28,7 +28,7 @@ system {
             ssh;
             traceoptions {
                 file nc.txt size 1m world-readable;
-                flag incoming;
+                flag all;
             }
         }
     }
@@ -76,6 +76,9 @@ interfaces {
 {%          if intf_attr.mpls is defined %}
             family mpls;
 {%          endif %}
+{%          if intf_attr.iso is defined %}
+            family iso;
+{%          endif %}
         }
     }
 {%      endif %}   
@@ -93,6 +96,11 @@ interfaces {
             family inet {
                 address {{node.rid}}/32;
             }
+{%          if node.iso is defined %}
+            family iso {
+                address {{node.iso}};
+            }
+{%          endif %}            
         }
     }
 }
@@ -173,6 +181,35 @@ protocols {
             interface lo0.0 {
                 passive;
             }
+        }
+    }
+{% endif %}
+{#
+**************************************************
+###         ISIS Variables                  ######
+**************************************************
+#}
+{% if node.isis is defined %}
+    isis {
+        no-ipv6-routing;
+        source-packet-routing {
+            node-segment {
+                ipv4-index {{ node.sid }};
+            }
+        }
+        level 1 disable;
+{%      for intf, intf_attr in node.links.items()|sort %}
+        interface {{ intf }} {
+            point-to-point;
+{#
+{%          if intf_attr.cost is defined %}
+            metric {{intf_attr.cost }};
+{%          endif %}
+#}
+        }
+{%      endfor %}
+        interface lo0.0 {
+            passive;
         }
     }
 {% endif %}

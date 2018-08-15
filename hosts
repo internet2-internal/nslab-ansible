@@ -13,3 +13,11 @@ all:
               ansible_host: 10.39.0.43
             ansible-vmx4:
               ansible_host: 10.39.0.44
+    eos:
+      children:
+        veos:
+          hosts:
+            ansible-veos5:
+              ansible_host: 10.39.0.55
+            ansible-veos6:
+              ansible_host: 10.39.0.56
