@@ -15,8 +15,12 @@ nodes:
   {{ node.name }}:
     mgmt: {{ node.mgmt }}
     rid:  {{ node.rid }}
+{%  if node.sid is defined %}
     sid: {{ node.sid }}
+{%  endif %}
+{%  if node.iso is defined %}
     iso: {{ node.iso }}
+{%  endif %}
     links:
 {%   for link in links %}
 {%     if link.left == node.name %}
@@ -39,14 +43,17 @@ nodes:
 {%          for peer in bgp.rr %}
             - {{ peer }}
 {%          endfor %}
-{%       endif %}
-{%   if node.lu is defined %}
+{%          if node.lu is defined %}
             - {{ node.lu }}
-{%   endif %}
+{%          endif %}
+{%       endif %}
          af:
 {%          for af in bgp.af %}
             - {{ af }}
 {%          endfor %}
+{%   if node.lu is defined %}
+            - inet-lu
+{%   endif %}
 {%  endif %}
 {%   if ospf is defined %}
     ospf:

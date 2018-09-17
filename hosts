@@ -21,3 +21,7 @@ all:
               ansible_host: 10.39.0.55
             ansible-veos6:
               ansible_host: 10.39.0.56
+            ansible-veos55:
+              ansible_host: 10.39.0.155
+            ansible-veos66:
+              ansible_host: 10.39.0.156

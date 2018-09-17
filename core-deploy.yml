@@ -47,7 +47,7 @@
     - name: Load config (junos)
       junos_config:
         src: core_config/{{inventory_hostname}}-config.txt
-        update: replace
+        update: override
         comment: Ansible config update
       when: ansible_network_os == 'junos'
 

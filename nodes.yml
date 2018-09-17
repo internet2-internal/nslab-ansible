@@ -9,16 +9,15 @@ common:
 
 nodes:
 
-  ansible-vmx1:
+  ansible-veos1:
     mgmt: 10.39.0.41
     rid:  10.39.8.41
     sid: 10
     iso: 49.0001.0010.0100.1001.00
     links:
-      ge-0/0/0.0: { ip: 172.10.12.1, remote: ansible-vmx2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/1.0: { ip: 172.10.13.1, remote: ansible-vmx3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/2.0: { ip: 172.10.14.1, remote: ansible-vmx4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.15.1, remote: ansible-veos5 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet1.0: { ip: 172.10.12.1, remote: ansible-veos2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet2.0: { ip: 172.10.13.1, remote: ansible-veos3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet4.0: { ip: 172.10.15.1, remote: ansible-veos5 , cost: 10 , vlan: 0 , mpls: True , iso: True}
     bgp:
        ibgp:
          rr: true
@@ -29,20 +28,16 @@ nodes:
          af:
             - inet
             - inet-vpn
-            - inet-lu
-    isis:
-        network: p2p
 
-  ansible-vmx2:
+  ansible-veos2:
     mgmt: 10.39.0.42
     rid:  10.39.8.42
     sid: 20
     iso: 49.0001.0010.0100.1002.00
     links:
-      ge-0/0/0.0: { ip: 172.10.12.2, remote: ansible-vmx1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/1.0: { ip: 172.10.23.2, remote: ansible-vmx3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/2.0: { ip: 172.10.24.2, remote: ansible-vmx4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.25.2, remote: ansible-veos5 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet1.0: { ip: 172.10.12.2, remote: ansible-veos1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet3.0: { ip: 172.10.24.2, remote: ansible-veos4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet4.0: { ip: 172.10.25.2, remote: ansible-veos5 , cost: 10 , vlan: 0 , mpls: True , iso: True}
     bgp:
        ibgp:
          peers:
@@ -50,20 +45,16 @@ nodes:
          af:
             - inet
             - inet-vpn
-            - inet-lu
-    isis:
-        network: p2p
 
-  ansible-vmx3:
+  ansible-veos3:
     mgmt: 10.39.0.43
     rid:  10.39.8.43
     sid: 30
     iso: 49.0001.0010.0100.1003.00
     links:
-      ge-0/0/0.0: { ip: 172.10.13.3, remote: ansible-vmx1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/1.0: { ip: 172.10.23.3, remote: ansible-vmx2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/2.0: { ip: 172.10.34.3, remote: ansible-vmx4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.36.3, remote: ansible-veos6 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet1.0: { ip: 172.10.13.3, remote: ansible-veos1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet3.0: { ip: 172.10.34.3, remote: ansible-veos4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet4.0: { ip: 172.10.36.3, remote: ansible-veos6 , cost: 10 , vlan: 0 , mpls: True , iso: True}
     bgp:
        ibgp:
          peers:
@@ -71,20 +62,16 @@ nodes:
          af:
             - inet
             - inet-vpn
-            - inet-lu
-    isis:
-        network: p2p
 
-  ansible-vmx4:
+  ansible-veos4:
     mgmt: 10.39.0.44
     rid:  10.39.8.44
     sid: 40
     iso: 49.0001.0010.0100.1004.00
     links:
-      ge-0/0/0.0: { ip: 172.10.14.4, remote: ansible-vmx1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/1.0: { ip: 172.10.24.4, remote: ansible-vmx2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/2.0: { ip: 172.10.34.4, remote: ansible-vmx3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.46.4, remote: ansible-veos6 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet2.0: { ip: 172.10.24.4, remote: ansible-veos2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet3.0: { ip: 172.10.34.4, remote: ansible-veos3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet4.0: { ip: 172.10.46.4, remote: ansible-veos6 , cost: 10 , vlan: 0 , mpls: True , iso: True}
     bgp:
        ibgp:
          peers:
@@ -92,9 +79,6 @@ nodes:
          af:
             - inet
             - inet-vpn
-            - inet-lu
-    isis:
-        network: p2p
 
   ansible-veos5:
     mgmt: 10.39.0.55
@@ -102,8 +86,9 @@ nodes:
     sid: 50
     iso: 49.0001.0010.0100.1005.00
     links:
-      Ethernet1.0: { ip: 172.10.15.5, remote: ansible-vmx1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      Ethernet2.0: { ip: 172.10.25.5, remote: ansible-vmx2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet1.0: { ip: 172.10.15.5, remote: ansible-veos1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet2.0: { ip: 172.10.25.5, remote: ansible-veos2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet3.0: { ip: 172.10.55.5, remote: ansible-veos55  , vlan: 0  }
     bgp:
        ibgp:
          peers:
@@ -113,8 +98,19 @@ nodes:
             - inet
             - inet-vpn
             - inet-lu
-    isis:
-        network: p2p
+
+  ansible-veos55:
+    mgmt: 10.39.0.155
+    rid:  10.39.8.155
+    links:
+      Ethernet1.0: { ip: 172.10.55.55, remote: ansible-veos5  , vlan: 0  }
+    bgp:
+       ibgp:
+         peers:
+            - 10.39.8.41
+         af:
+            - inet
+            - inet-vpn
 
   ansible-veos6:
     mgmt: 10.39.0.56
@@ -122,8 +118,9 @@ nodes:
     sid: 60
     iso: 49.0001.0010.0100.1006.00
     links:
-      Ethernet1.0: { ip: 172.10.36.6, remote: ansible-vmx3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      Ethernet2.0: { ip: 172.10.46.6, remote: ansible-vmx4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet1.0: { ip: 172.10.36.6, remote: ansible-veos3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet2.0: { ip: 172.10.46.6, remote: ansible-veos4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      Ethernet3.0: { ip: 172.10.66.6, remote: ansible-veos66  , vlan: 0  }
     bgp:
        ibgp:
          peers:
@@ -133,5 +130,16 @@ nodes:
             - inet
             - inet-vpn
             - inet-lu
-    isis:
-        network: p2p
+
+  ansible-veos66:
+    mgmt: 10.39.0.156
+    rid:  10.39.8.156
+    links:
+      Ethernet1.0: { ip: 172.10.66.66, remote: ansible-veos6  , vlan: 0  }
+    bgp:
+       ibgp:
+         peers:
+            - 10.39.8.41
+         af:
+            - inet
+            - inet-vpn
