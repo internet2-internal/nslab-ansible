@@ -69,7 +69,21 @@ router ospf 1
  router-id 6.6.6.6
    network 172.10.56.6 0.0.0.255 area 0
    network 172.10.46.6 0.0.0.255 area 0
- virtual-service csr_mgmt
+ !
+router bgp 65000
+ neighbor 1.1.1.1 remote-as 65000
+ neighbor 1.1.1.1 update-source Loopback0
+ !
+ address-family ipv4
+    neighbor 1.1.1.1 activate
+     exit-address-family
+ !
+ address-family vpnv4
+    neighbor 1.1.1.1 activate
+     exit-address-family
+ !
+!
+virtual-service csr_mgmt
 !
 ip forward-protocol nd
 ip http server

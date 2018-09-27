@@ -20,8 +20,13 @@ nodes:
       GigabitEthernet3.0: { ip: 172.10.14.1, remote: ansible-csr4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
     bgp:
        ibgp:
+         rr: true
          peers:
-            - 10.0.0.51
+            - 2.2.2.2
+            - 3.3.3.3
+            - 4.4.4.4
+            - 5.5.5.5
+            - 6.6.6.6
          af:
             - inet
             - inet-vpn
@@ -41,7 +46,7 @@ nodes:
     bgp:
        ibgp:
          peers:
-            - 10.0.0.51
+            - 1.1.1.1
          af:
             - inet
             - inet-vpn
@@ -60,7 +65,7 @@ nodes:
     bgp:
        ibgp:
          peers:
-            - 10.0.0.51
+            - 1.1.1.1
          af:
             - inet
             - inet-vpn
@@ -80,7 +85,7 @@ nodes:
     bgp:
        ibgp:
          peers:
-            - 10.0.0.51
+            - 1.1.1.1
          af:
             - inet
             - inet-vpn
@@ -100,7 +105,7 @@ nodes:
     bgp:
        ibgp:
          peers:
-            - 10.0.0.51
+            - 1.1.1.1
          af:
             - inet
             - inet-vpn
@@ -119,7 +124,7 @@ nodes:
     bgp:
        ibgp:
          peers:
-            - 10.0.0.51
+            - 1.1.1.1
          af:
             - inet
             - inet-vpn

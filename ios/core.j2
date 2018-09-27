@@ -76,6 +76,36 @@ router ospf 1
  {% for intf,intf_attr in node.links.items() %}
   network {{intf_attr.ip}} 0.0.0.255 area {{node.ospf.area}}
  {% endfor %}
+!
+router bgp {{common.bgp_asn}}
+{% for peer in node.bgp.ibgp.peers %}
+ neighbor {{peer}} remote-as {{common.bgp_asn}}
+ neighbor {{peer}} update-source Loopback0
+{% endfor %}
+ !
+{% if 'inet' in node.bgp.ibgp.af %}
+ address-family ipv4
+  {% for peer in node.bgp.ibgp.peers %}
+  neighbor {{peer}} activate
+  {% if node.bgp.ibgp.rr is defined and node.bgp.ibgp.rr == true %}
+  neighbor {{peer}} route-reflector-client
+  {% endif %}
+  {% endfor %}
+ exit-address-family
+{% endif %}
+ !
+{% if 'inet-vpn' in node.bgp.ibgp.af %}
+ address-family vpnv4
+  {% for peer in node.bgp.ibgp.peers %}
+  neighbor {{peer}} activate
+  {% if node.bgp.ibgp.rr is defined and node.bgp.ibgp.rr == true %}
+  neighbor {{peer}} route-reflector-client
+  {% endif %}
+  {% endfor %}
+ exit-address-family
+{% endif %}
+ !
+!
 virtual-service csr_mgmt
 !
 ip forward-protocol nd
