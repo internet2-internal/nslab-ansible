@@ -58,14 +58,6 @@ router bgp 65000
    neighbor 10.39.8.41 remote-as 65000
    neighbor 10.39.8.41 update-source Management1
    !
-   address-family ipv4 labeled-unicast
-      neighbor 10.39.8.41 activate
-   !
-   neighbor 163.253.39.165 remote-as 65000
-   neighbor 163.253.39.165 update-source Management1
-   !
-   address-family ipv4 labeled-unicast
-      neighbor 163.253.39.165 activate
    !
  !
 !
