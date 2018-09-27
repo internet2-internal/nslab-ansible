@@ -1,0 +1,103 @@
+{% set node = nodes[inventory_hostname] %}
+!
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no platform punt-keepalive disable-kernel-core
+platform console auto
+!
+hostname {{inventory_hostname}}
+!
+vrf definition MANAGEMENT
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+!
+no aaa new-model
+!
+no ip domain lookup
+ip domain name ntc.com
+!
+subscriber templating
+!
+multilink bundle-name authenticated
+!
+!
+license udi pid CSR1000V sn 9KXI0D7TVFI
+diagnostic bootup level minimal
+archive
+ path bootflash:archive
+!
+spanning-tree extend system-id
+netconf-yang cisco-odm on-demand-enable
+netconf-yang cisco-odm polling-enable
+netconf-yang
+restconf
+!
+username ntc privilege 15 password 0 ntc123
+!
+redundancy
+!
+lldp run
+cdp run
+!
+interface Loopback0
+ ip address {{node.rid}} 255.255.255.255
+ {% if node.ospf is defined %}
+ ip ospf 1 area {{node.ospf.area}}
+ {% endif %}
+!
+interface GigabitEthernet1
+ vrf forwarding MANAGEMENT
+ ip address {{node.mgmt}} 255.255.255.0
+ negotiation auto
+!
+{% for intf,intf_attr in node.links.items() %}
+interface {{intf.split('.')[0]}}
+ no shutdown
+{%  if intf_attr.vlan  is undefined or intf_attr.vlan == 0 %}
+ ip address {{intf_attr.ip}} {{intf_attr.mask|default('255.255.255.0')}}
+ negotiation auto
+{%  endif %}
+!
+{%  if intf_attr.vlan  is defined and intf_attr.vlan != 0 %}
+interface {{intf}}
+ ipv4 address {{intf_attr.ip}} {{intf_attr.mask|default('255.255.255.0')}}
+ encapsulation dot1q {{intf_attr.vlan}}
+{%  endif %}
+!
+{% endfor %}
+!
+router ospf 1
+ router-id {{node.rid}}
+ {% for intf,intf_attr in node.links.items() %}
+  network {{intf_attr.ip}} 0.0.0.255 area {{node.ospf.area}}
+ {% endfor %}
+virtual-service csr_mgmt
+!
+ip forward-protocol nd
+ip http server
+ip http authentication local
+ip http secure-server
+!
+ip route vrf MANAGEMENT 0.0.0.0 0.0.0.0 10.0.0.2
+ip scp server enable
+!
+control-plane
+!
+alias exec ntcclear clear platform software vnic-if nv
+!
+line con 0
+ stopbits 1
+line vty 0 4
+ privilege level 15
+ login local
+ transport preferred ssh
+line vty 5 30
+ privilege level 15
+ login local
+ transport preferred ssh
+!

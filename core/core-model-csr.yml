@@ -82,9 +82,9 @@ bgp:
     - inet
     - inet-vpn
 
-#ospf:
-#  area: 0
-#  network: p2p
+ospf:
+  area: 0
+  network: p2p
 
 #isis:
 #  network: p2p

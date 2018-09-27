@@ -3,19 +3,19 @@ all:
   children:
     cisco:
       children:
-        csr:
+        ios:
           hosts:
             ansible-csr1:
-              ansible_host: 10.0.0.51
+              ansible_host: 18.235.114.115
             ansible-csr2:
-              ansible_host: 10.0.0.52
+              ansible_host: 18.215.77.84
             ansible-csr3:
-              ansible_host: 10.0.0.53
+              ansible_host: 18.210.215.85
             ansible-csr4:
-              ansible_host: 10.0.0.54
+              ansible_host: 34.236.81.154
             ansible-csr5:
-              ansible_host: 10.0.0.55
+              ansible_host: 35.170.134.202
             ansible-csr6:
-              ansible_host: 10.0.0.56
+              ansible_host: 18.235.79.28
   vars:
     model: core-model-csr.yml

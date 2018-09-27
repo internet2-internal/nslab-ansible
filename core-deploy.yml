@@ -24,6 +24,9 @@
     - name: Gather facts (junos)
       junos_facts:
       when: ansible_network_os == 'junos'
+    - name: Gather facts (ios)
+      ios_facts:
+      when: ansible_network_os == 'ios'
     - name: create the directory for the configuration
       file: path=core_config  state=directory
       run_once: true
@@ -55,6 +58,11 @@
       eos_config:
         src: core_config/{{inventory_hostname}}-config.txt
       when: ansible_network_os == 'eos'
+
+    - name: Load config (ios)
+      ios_config:
+        src: core_config/{{inventory_hostname}}-config.txt
+      when: ansible_network_os == 'ios'
 
 #    - name: load the configuration to the devices
 #      napalm_install_config:

@@ -25,6 +25,9 @@ nodes:
          af:
             - inet
             - inet-vpn
+    ospf:
+        area: 0
+        network: p2p
 
   ansible-csr2:
     mgmt: 10.0.0.52
@@ -42,6 +45,9 @@ nodes:
          af:
             - inet
             - inet-vpn
+    ospf:
+        area: 0
+        network: p2p
 
   ansible-csr3:
     mgmt: 10.0.0.53
@@ -58,6 +64,9 @@ nodes:
          af:
             - inet
             - inet-vpn
+    ospf:
+        area: 0
+        network: p2p
 
   ansible-csr4:
     mgmt: 10.0.0.54
@@ -75,6 +84,9 @@ nodes:
          af:
             - inet
             - inet-vpn
+    ospf:
+        area: 0
+        network: p2p
 
   ansible-csr5:
     mgmt: 10.0.0.55
@@ -92,6 +104,9 @@ nodes:
          af:
             - inet
             - inet-vpn
+    ospf:
+        area: 0
+        network: p2p
 
   ansible-csr6:
     mgmt: 10.0.0.56
@@ -108,3 +123,6 @@ nodes:
          af:
             - inet
             - inet-vpn
+    ospf:
+        area: 0
+        network: p2p
