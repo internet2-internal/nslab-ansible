@@ -62,6 +62,9 @@ interface {{intf.split('.')[0]}}
  ip address {{intf_attr.ip}} {{intf_attr.mask|default('255.255.255.0')}}
  negotiation auto
 {%  endif %}
+{% if intf_attr.mpls is defined %}
+ mpls ip
+{% endif %}
 !
 {%  if intf_attr.vlan  is defined and intf_attr.vlan != 0 %}
 interface {{intf}}
@@ -105,6 +108,8 @@ router bgp {{common.bgp_asn}}
  exit-address-family
 {% endif %}
  !
+!
+mpls label protocol ldp
 !
 virtual-service csr_mgmt
 !

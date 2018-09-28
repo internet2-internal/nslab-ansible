@@ -56,18 +56,21 @@ interface GigabitEthernet4
  no shutdown
  ip address 172.10.12.1 255.255.255.0
  negotiation auto
+ mpls ip
 !
 !
 interface GigabitEthernet3
  no shutdown
  ip address 172.10.14.1 255.255.255.0
  negotiation auto
+ mpls ip
 !
 !
 interface GigabitEthernet2
  no shutdown
  ip address 172.10.13.1 255.255.255.0
  negotiation auto
+ mpls ip
 !
 !
 !
@@ -115,6 +118,8 @@ router bgp 65000
     neighbor 6.6.6.6 route-reflector-client
      exit-address-family
  !
+!
+mpls label protocol ldp
 !
 virtual-service csr_mgmt
 !
