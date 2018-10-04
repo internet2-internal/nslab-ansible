@@ -5,25 +5,25 @@ common:
 
 nodes:
   - name: ansible-vmx1
-    mgmt: 10.39.0.41
+    mgmt: 10.39.0.57
     rid: 10.39.8.41
     sid: 10
     iso: 49.0001.0010.0100.1001.00
 
   - name: ansible-vmx2
-    mgmt: 10.39.0.42
+    mgmt: 10.39.0.58
     rid: 10.39.8.42
     sid: 20
     iso: 49.0001.0010.0100.1002.00
 
   - name: ansible-vmx3
-    mgmt: 10.39.0.43
+    mgmt: 10.39.0.59
     rid: 10.39.8.43
     sid: 30
     iso: 49.0001.0010.0100.1003.00
 
   - name: ansible-vmx4
-    mgmt: 10.39.0.44
+    mgmt: 10.39.0.60
     rid: 10.39.8.44
     sid: 40
     iso: 49.0001.0010.0100.1004.00
