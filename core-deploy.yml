@@ -1,5 +1,4 @@
 ---
-## First Play
 - hosts: localhost
   name: Create per node data model
   gather_facts: no
@@ -10,10 +9,8 @@
   - name: Create per-node data model from fabric data model
     template: src=core/core-to-nodes.j2 dest=./nodes.yml
 
-## Second Play
 - name: Generate Configuration for all routers
   gather_facts: no
-#  connection: local
   hosts: all
   tags: [ template ]
   tasks:
@@ -33,13 +30,20 @@
     - name: Generate Configuration
       template: src={{ansible_network_os}}/core.j2 dest=core_config/{{inventory_hostname}}-config.txt
 
-## Third Play
-# commit variable is used to control the play
-# if commit=0 then we will not commit the changes we will only generate diff
-# if commit=1 then we will  commit the changes and generate diff
+# - name: check the running-config against intended config
+#   gather_facts: no
+#   hosts: all
+#   tags: [ diff ]
+#   tasks:
+#     - name: Diff config (ios)
+#       ios_config:
+#         backup: yes
+#         diff_against: intended
+#         intended_config: "{{ lookup('file', 'core_config/{{inventory_hostname}}-config.txt') }}"
+#       when: ansible_network_os == 'ios'
+
 - name: push the configuration to the devices
   gather_facts: no
-#  connection: local
   hosts: all
   tags: [ deploy ]
   tasks:
@@ -49,6 +53,7 @@
 
     - name: Load config (junos)
       junos_config:
+        backup: yes
         src: core_config/{{inventory_hostname}}-config.txt
         update: override
         comment: Ansible config update
@@ -56,11 +61,13 @@
 
     - name: Load config (eos)
       eos_config:
+        backup: yes
         src: core_config/{{inventory_hostname}}-config.txt
       when: ansible_network_os == 'eos'
 
     - name: Load config (ios)
       ios_config:
+        backup: yes
         src: core_config/{{inventory_hostname}}-config.txt
       when: ansible_network_os == 'ios'
 

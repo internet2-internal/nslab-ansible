@@ -104,3 +104,6 @@ pip-selfcheck.json
 *.swp
 
 .retry
+diff
+backup
+core_config
