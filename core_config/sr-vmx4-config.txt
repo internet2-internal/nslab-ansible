@@ -1,0 +1,177 @@
+
+version VERSION
+system {
+    host-name sr-vmx4;
+    no-redirects;
+    root-authentication {
+        encrypted-password "$5$mcE0Hfiq$JfBeC3QSAvnd1tjqlOhlYXDgVrwvd6S4G3oVj5wiMO7"; ## SECRET-DATA
+    }
+    login {
+        user salt {
+            uid 2001;
+            class super-user;
+            authentication {
+                encrypted-password "$5$yp7ziGTI$F5F.6AUlR8hDK2JIsw5WRrTLex/yTCWH3iSR1Auk293"; ## SECRET-DATA
+                ssh-rsa "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCjxY2hLZ+ju5wdK4GYNhKGgnS8EWLBoEVpo+xQkhDzkTiBx3HGAnmARcVV0B9MqrHZl1omdnirJeygWzVbVY4yPUqGgEcUsTTq9fvK4AjTwtaoB5txAosaOnZq0zewmuZ6EMi6E3RND6A3FGXkf1Il2jg3I8k/dGqdyFI80B7sWy90fk+EqsGMPxVc+l5vAtY2jm84ellxxzBsulxfCSKPH86hZ1GqZ8A1ZBWITu15NjQw0aGssSYGMMTa1T8eFyY4hHWqqdwgOlODg9mZwwP1JdJH79SRoTOjqGGixuAFDGAgH3fNX6u8wTmYya/z7WXH6B2XwiiaZYdcyEbMLPZt"; ## SECRET-DATA
+            }
+        }
+    }
+    services {
+        ssh;
+        netconf {
+            ssh;
+            traceoptions {
+                file nc.txt size 1m world-readable;
+                flag all;
+            }
+        }
+    }
+    syslog {
+        user * {
+            any emergency;
+        }
+        file messages {
+            any any;
+            authorization info;
+        }
+        file interactive-commands {
+            interactive-commands any;
+        }
+    }
+}
+
+interfaces {
+    ge-0/0/0 {
+        description "sr-vmx5"
+        unit 0 {
+            family inet {
+                address 10.0.0.6/31
+            }
+            family mpls;
+            family iso;
+        }
+    }
+   
+    ge-0/0/1 {
+        description "sr-vmx1"
+        unit 0 {
+            family inet {
+                address 10.0.0.3/31
+            }
+            family mpls;
+            family iso;
+        }
+    }
+   
+    ge-0/0/2 {
+        description "sr-vmx6"
+        unit 0 {
+            family inet {
+                address 10.0.0.8/31
+            }
+            family mpls;
+            family iso;
+        }
+    }
+   
+    ge-0/0/3 {
+        description "sr-vmx6"
+        unit 0 {
+            family inet {
+                address 10.0.0.10/31
+            }
+            family mpls;
+            family iso;
+        }
+    }
+   
+    fxp0 {
+        description "OOB to MGMT Network";
+        unit 0 {
+            family inet {
+                address 10.39.0.60/20;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 192.168.0.4/32;
+            }
+            family iso {
+                address 49.0001.0010.0100.1004.00;
+            }
+            
+        }
+    }
+}
+routing-options {
+    router-id 192.168.0.4;
+    autonomous-system 65000;
+    static {
+        route 0.0.0.0/0 {
+            next-hop 10.39.0.1;
+            no-readvertise;
+            preference 255;
+        }
+    }
+}
+protocols {
+    bgp {
+        group Core {
+            type internal;
+            local-address 192.168.0.4;
+            cluster 192.168.0.4;
+            family inet {               
+                unicast;
+            }
+            family inet-vpn {
+                unicast;
+            }
+            neighbor 192.168.0.1;
+            neighbor 192.168.0.2;
+            neighbor 192.168.0.8;
+            neighbor 192.168.0.9;
+        }
+    }
+    isis {
+        no-ipv6-routing;
+        source-packet-routing {
+            node-segment {
+                ipv4-index 40;
+            }
+        }
+        level 1 disable;
+        interface ge-0/0/0.0 {
+            point-to-point;
+            metric 1000;
+        }
+        interface ge-0/0/1.0 {
+            point-to-point;
+            metric 1000;
+        }
+        interface ge-0/0/2.0 {
+            point-to-point;
+            metric 1000;
+        }
+        interface ge-0/0/3.0 {
+            point-to-point;
+            metric 1000;
+        }
+        interface lo0.0 {
+            passive;
+        }
+    }
+    mpls {
+        interface ge-0/0/0.0;
+        interface ge-0/0/1.0;
+        interface ge-0/0/2.0;
+        interface ge-0/0/3.0;
+    }
+    lldp {
+        interface ge-0/0/0;
+        interface ge-0/0/1;
+        interface ge-0/0/2;
+        interface ge-0/0/3;
+    }
+}

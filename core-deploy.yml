@@ -18,12 +18,16 @@
   tags: [ template ]
   tasks:
     - include_vars: "./nodes.yml"
-    - name: Gather facts (eos)
-      eos_facts:
-      when: ansible_network_os == 'eos'
-    - name: Gather facts (junos)
-      junos_facts:
-      when: ansible_network_os == 'junos'
+#    - name: Gather facts (eos)
+#      eos_facts:
+#      when: 
+#        - ansible_network_os == 'eos'
+#        - dryrun is not defined
+#    - name: Gather facts (junos)
+#      junos_facts:
+#      when: 
+#        - ansible_network_os == 'junos'
+#        - dryrun is not defined
     - name: create the directory for the configuration
       file: path=core_config  state=directory
       run_once: true

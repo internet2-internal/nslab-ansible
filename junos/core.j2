@@ -201,11 +201,9 @@ protocols {
 {%      for intf, intf_attr in node.links.items()|sort %}
         interface {{ intf }} {
             point-to-point;
-{#
 {%          if intf_attr.cost is defined %}
             metric {{intf_attr.cost }};
 {%          endif %}
-#}
         }
 {%      endfor %}
         interface lo0.0 {
@@ -218,7 +216,7 @@ protocols {
 ###         LDP  Variables                  ######
 **************************************************
 #}
-{% if node.ldp is not defined  %}
+{% if node.ldp is defined  %}
     ldp {
 {%      for intf, intf_attr in node.links.items()|sort %}
         interface {{intf}};
@@ -231,7 +229,7 @@ protocols {
 ###         RSVP  Variables                  ######
 **************************************************
     #}
-{% if node.rsvp is not defined %}
+{% if node.rsvp is defined %}
     rsvp {
 {%      for intf, intf_attr in node.links.items()|sort %}
         interface {{intf}};

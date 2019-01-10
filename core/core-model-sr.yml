@@ -1,0 +1,123 @@
+---
+
+common:
+  bgp_asn: 65000
+
+nodes:
+  - name: sr-vmx1
+    mgmt: 10.39.0.57
+    rid: 192.168.0.1
+    sid: 10
+    iso: 49.0001.0010.0100.1001.00
+
+  - name: sr-vmx2
+    mgmt: 10.39.0.58
+    rid: 192.168.0.2
+    sid: 20
+    iso: 49.0001.0010.0100.1002.00
+
+  - name: sr-vmx3
+    mgmt: 10.39.0.59
+    rid: 192.168.0.3
+    sid: 30
+    iso: 49.0001.0010.0100.1003.00
+
+  - name: sr-vmx4
+    mgmt: 10.39.0.60
+    rid: 192.168.0.4
+    sid: 40
+    iso: 49.0001.0010.0100.1004.00
+
+  - name: sr-vmx5
+    mgmt: 10.39.0.55
+    rid: 192.168.0.5
+    sid: 50
+    iso: 49.0001.0010.0100.1005.00
+
+  - name: sr-vmx6
+    mgmt: 10.39.0.56
+    rid: 192.168.0.6
+    sid: 60
+    iso: 49.0001.0010.0100.1006.00
+
+  - name: sr-vmx7
+    mgmt: 10.39.0.57
+    rid: 192.168.0.7
+    sid: 70
+    iso: 49.0001.0010.0100.1007.00
+
+  - name: sr-vmx8
+    mgmt: 10.39.0.58
+    rid: 192.168.0.8
+    sid: 80
+    iso: 49.0001.0010.0100.1008.00
+
+  - name: sr-vmx9
+    mgmt: 10.39.0.59
+    rid: 192.168.0.9
+    sid: 90
+    iso: 49.0001.0010.0100.1009.00
+
+links:
+  - {left: sr-vmx1, left_port: ge-0/0/0, left_ip: 10.0.0.0.0,
+      right: sr-vmx2, right_port: ge-0/0/0, right_ip: 10.0.0.0.1, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx1, left_port: ge-0/0/1, left_ip: 10.0.0.2,
+      right: sr-vmx4, right_port: ge-0/0/1, right_ip: 10.0.0.3, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx1, left_port: ge-0/0/2, left_ip: 10.0.0.22,
+      right: sr-vmx3, right_port: ge-0/0/2, right_ip: 10.0.0.23, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx2, left_port: ge-0/0/1, left_ip: 10.0.0.4,
+      right: sr-vmx5, right_port: ge-0/0/1, right_ip: 10.0.0.5, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx3, left_port: ge-0/0/4, left_ip: 10.0.0.24,
+      right: sr-vmx6, right_port: ge-0/0/4, right_ip: 10.0.0.25, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx4, left_port: ge-0/0/0, left_ip: 10.0.0.6,
+      right: sr-vmx5, right_port: ge-0/0/0, right_ip: 10.0.0.7, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx4, left_port: ge-0/0/2, left_ip: 10.0.0.8,
+      right: sr-vmx6, right_port: ge-0/0/2, right_ip: 10.0.0.9, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx4, left_port: ge-0/0/3, left_ip: 10.0.0.10,
+      right: sr-vmx6, right_port: ge-0/0/3, right_ip: 10.0.0.11, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx5, left_port: ge-0/0/2, left_ip: 10.0.0.12,
+      right: sr-vmx7, right_port: ge-0/0/2, right_ip: 10.0.0.13, 
+      mask: 31, cost: 500, mpls: True, iso: True }
+
+  - {left: sr-vmx6, left_port: ge-0/0/0, left_ip: 10.0.0.14,
+      right: sr-vmx7, right_port: ge-0/0/0, right_ip: 10.0.0.15, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx6, left_port: ge-0/0/1, left_ip: 10.0.0.16,
+      right: sr-vmx8, right_port: ge-0/0/1, right_ip: 10.0.0.17, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx7, left_port: ge-0/0/1, left_ip: 10.0.0.18,
+      right: sr-vmx9, right_port: ge-0/0/1, right_ip: 10.0.0.19, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+  - {left: sr-vmx8, left_port: ge-0/0/0, left_ip: 10.0.0.20,
+      right: sr-vmx9, right_port: ge-0/0/0, right_ip: 10.0.0.21, 
+      mask: 31, cost: 1000, mpls: True, iso: True }
+
+
+bgp:
+  rr: [192.168.0.4, 192.168.0.7]
+  clients: [192.168.0.1, 192.168.0.2, 192.168.0.8, 192.168.0.9]
+  af:
+    - inet
+    - inet-vpn
+
+#isis:
+#  network: p2p

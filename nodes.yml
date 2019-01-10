@@ -9,137 +9,169 @@ common:
 
 nodes:
 
-  ansible-vmx1:
+  sr-vmx1:
     mgmt: 10.39.0.57
-    rid:  10.39.8.41
+    rid:  192.168.0.1
     sid: 10
     iso: 49.0001.0010.0100.1001.00
     links:
-      ge-0/0/0.0: { ip: 172.10.12.1, remote: ansible-vmx2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/1.0: { ip: 172.10.13.1, remote: ansible-vmx3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.15.1, remote: ansible-veos5 , cost: 10 , vlan: 0 , mpls: True , iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.0.0, remote: sr-vmx2, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.2, remote: sr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.22, remote: sr-vmx3, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet-vpn
+
+  sr-vmx2:
+    mgmt: 10.39.0.58
+    rid:  192.168.0.2
+    sid: 20
+    iso: 49.0001.0010.0100.1002.00
+    links:
+      ge-0/0/0.0: { ip: 10.0.0.0.1, remote: sr-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.4, remote: sr-vmx5, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet-vpn
+
+  sr-vmx3:
+    mgmt: 10.39.0.59
+    rid:  192.168.0.3
+    sid: 30
+    iso: 49.0001.0010.0100.1003.00
+    links:
+      ge-0/0/2.0: { ip: 10.0.0.23, remote: sr-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/4.0: { ip: 10.0.0.24, remote: sr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet-vpn
+
+  sr-vmx4:
+    mgmt: 10.39.0.60
+    rid:  192.168.0.4
+    sid: 40
+    iso: 49.0001.0010.0100.1004.00
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.3, remote: sr-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.6, remote: sr-vmx5, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.8, remote: sr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/3.0: { ip: 10.0.0.10, remote: sr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
     bgp:
        ibgp:
          rr: true
          peers:
-            - 10.39.8.42
-            - 10.39.8.43
-            - 10.39.8.44
+            - 192.168.0.1
+            - 192.168.0.2
+            - 192.168.0.8
+            - 192.168.0.9
          af:
             - inet
             - inet-vpn
 
-  ansible-vmx2:
-    mgmt: 10.39.0.58
-    rid:  10.39.8.42
-    sid: 20
-    iso: 49.0001.0010.0100.1002.00
-    links:
-      ge-0/0/0.0: { ip: 172.10.12.2, remote: ansible-vmx1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/2.0: { ip: 172.10.24.2, remote: ansible-vmx4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.25.2, remote: ansible-veos5 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-    bgp:
-       ibgp:
-         peers:
-            - 10.39.8.41
-         af:
-            - inet
-            - inet-vpn
-
-  ansible-vmx3:
-    mgmt: 10.39.0.59
-    rid:  10.39.8.43
-    sid: 30
-    iso: 49.0001.0010.0100.1003.00
-    links:
-      ge-0/0/0.0: { ip: 172.10.13.3, remote: ansible-vmx1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/2.0: { ip: 172.10.34.3, remote: ansible-vmx4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.36.3, remote: ansible-veos6 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-    bgp:
-       ibgp:
-         peers:
-            - 10.39.8.41
-         af:
-            - inet
-            - inet-vpn
-
-  ansible-vmx4:
-    mgmt: 10.39.0.60
-    rid:  10.39.8.44
-    sid: 40
-    iso: 49.0001.0010.0100.1004.00
-    links:
-      ge-0/0/1.0: { ip: 172.10.24.4, remote: ansible-vmx2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/2.0: { ip: 172.10.34.4, remote: ansible-vmx3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      ge-0/0/3.0: { ip: 172.10.46.4, remote: ansible-veos6 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-    bgp:
-       ibgp:
-         peers:
-            - 10.39.8.41
-         af:
-            - inet
-            - inet-vpn
-
-  ansible-veos5:
+  sr-vmx5:
     mgmt: 10.39.0.55
-    rid:  10.39.8.55
+    rid:  192.168.0.5
     sid: 50
     iso: 49.0001.0010.0100.1005.00
     links:
-      Ethernet1.0: { ip: 172.10.15.5, remote: ansible-vmx1 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      Ethernet2.0: { ip: 172.10.25.5, remote: ansible-vmx2 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      Ethernet3.0: { ip: 172.10.55.5, remote: ansible-veos55  , vlan: 0  }
+      ge-0/0/1.0: { ip: 10.0.0.5, remote: sr-vmx2, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.7, remote: sr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.12, remote: sr-vmx7, mask: 31, cost: 500, vlan: 0, mpls: True, iso: True}
     bgp:
        ibgp:
          peers:
-            - 10.39.8.41
-            - 163.253.39.165
-         af:
-            - inet
-            - inet-vpn
-            - inet-lu
-
-  ansible-veos55:
-    mgmt: 10.39.0.155
-    rid:  10.39.8.155
-    links:
-      Ethernet1.0: { ip: 172.10.55.55, remote: ansible-veos5  , vlan: 0  }
-    bgp:
-       ibgp:
-         peers:
-            - 10.39.8.41
+            - 192.168.0.4
+            - 192.168.0.7
          af:
             - inet
             - inet-vpn
 
-  ansible-veos6:
+  sr-vmx6:
     mgmt: 10.39.0.56
-    rid:  10.39.8.56
+    rid:  192.168.0.6
     sid: 60
     iso: 49.0001.0010.0100.1006.00
     links:
-      Ethernet1.0: { ip: 172.10.36.6, remote: ansible-vmx3 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      Ethernet2.0: { ip: 172.10.46.6, remote: ansible-vmx4 , cost: 10 , vlan: 0 , mpls: True , iso: True}
-      Ethernet3.0: { ip: 172.10.66.6, remote: ansible-veos66  , vlan: 0  }
+      ge-0/0/4.0: { ip: 10.0.0.25, remote: sr-vmx3, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.9, remote: sr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/3.0: { ip: 10.0.0.11, remote: sr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.14, remote: sr-vmx7, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.16, remote: sr-vmx8, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
     bgp:
        ibgp:
          peers:
-            - 10.39.8.41
-            - 163.253.39.165
+            - 192.168.0.4
+            - 192.168.0.7
          af:
             - inet
             - inet-vpn
-            - inet-lu
 
-  ansible-veos66:
-    mgmt: 10.39.0.156
-    rid:  10.39.8.156
+  sr-vmx7:
+    mgmt: 10.39.0.57
+    rid:  192.168.0.7
+    sid: 70
+    iso: 49.0001.0010.0100.1007.00
     links:
-      Ethernet1.0: { ip: 172.10.66.66, remote: ansible-veos6  , vlan: 0  }
+      ge-0/0/2.0: { ip: 10.0.0.13, remote: sr-vmx5, mask: 31, cost: 500, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.15, remote: sr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.18, remote: sr-vmx9, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         rr: true
+         peers:
+            - 192.168.0.1
+            - 192.168.0.2
+            - 192.168.0.8
+            - 192.168.0.9
+         af:
+            - inet
+            - inet-vpn
+
+  sr-vmx8:
+    mgmt: 10.39.0.58
+    rid:  192.168.0.8
+    sid: 80
+    iso: 49.0001.0010.0100.1008.00
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.17, remote: sr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.20, remote: sr-vmx9, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
     bgp:
        ibgp:
          peers:
-            - 10.39.8.41
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet-vpn
+
+  sr-vmx9:
+    mgmt: 10.39.0.59
+    rid:  192.168.0.9
+    sid: 90
+    iso: 49.0001.0010.0100.1009.00
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.19, remote: sr-vmx7, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.21, remote: sr-vmx8, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
          af:
             - inet
             - inet-vpn

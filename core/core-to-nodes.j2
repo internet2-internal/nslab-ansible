@@ -1,8 +1,8 @@
 #
 # Nodes in the network
 #
-{% macro core_link(name,ip,cost,vlan,remote,mpls,iso) %}
-{{name}}.{{vlan}}: { ip: {{ip}}, remote: {{remote}} {% if cost %}, cost: {{cost}}{% endif %} {% if vlan %}, vlan: {{vlan}}{% endif %} {% if mpls %}, mpls: {{mpls}}{% endif %} {% if iso %}, iso: {{iso}}{% endif %}}{% endmacro %}
+{% macro core_link(name,ip,mask,cost,vlan,remote,mpls,iso) %}
+{{name}}.{{vlan}}: { ip: {{ip}}, remote: {{remote}}{% if mask %}, mask: {{mask}}{% endif %}{% if cost %}, cost: {{cost}}{% endif %}{% if vlan %}, vlan: {{vlan}}{% endif %}{% if mpls %}, mpls: {{mpls}}{% endif %}{% if iso %}, iso: {{iso}}{% endif %}}{% endmacro %}
 
 ---
 
@@ -24,9 +24,9 @@ nodes:
     links:
 {%   for link in links %}
 {%     if link.left == node.name %}
-      {{ core_link(link.left_port,link.left_ip,link.cost|default(''),link.vlan|default('0'),link.right,link.mpls|default(''),link.iso|default('')) }}
+      {{ core_link(link.left_port,link.left_ip,link.mask|default(''),link.cost|default(''),link.vlan|default('0'),link.right,link.mpls|default(''),link.iso|default('')) }}
 {%     elif link.right == node.name %}
-      {{ core_link(link.right_port,link.right_ip, link.cost|default(''),link.vlan|default('0'),link.left,link.mpls|default(''),link.iso|default('')) }}
+      {{ core_link(link.right_port,link.right_ip,link.mask|default(''),link.cost|default(''),link.vlan|default('0'),link.left,link.mpls|default(''),link.iso|default('')) }}
 {%     endif %}
 {%   endfor %}
 {%  if bgp is defined %}
