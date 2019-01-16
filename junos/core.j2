@@ -45,7 +45,15 @@ system {
         }
     }
 }
-
+{% if node.lags %}
+chassis {
+    aggregated-devices {
+        ethernet {
+            device-count 10;
+        }
+    }
+}
+{% endif %}
 {#
 **************************************************
 ###         Interfaces configuration        ######
@@ -83,6 +91,16 @@ interfaces {
     }
 {%      endif %}   
 {% endfor %}
+{% if node.lags %}
+{% for intf,lag in node.lags.items()|sort %}
+    {{ intf.split('.')[0] }} {
+        description "[{{ lag }}]"
+	gigether-options {
+            802.3.ad {{ lag }}
+        }
+    }
+{% endfor %}
+{% endif %}
     fxp0 {
         description "OOB to MGMT Network";
         unit 0 {

@@ -21,6 +21,14 @@ nodes:
 {%  if node.iso is defined %}
     iso: {{ node.iso }}
 {%  endif %}
+    lags:
+{%    for lag in lags %}
+{%    if lag.node == node.name %}
+{%    for port in lag.ports %}
+      {{ port }}: {{ lag.intf }}
+{%      endfor %}
+{%  endif %}
+{%  endfor %}
     links:
 {%   for link in links %}
 {%     if link.left == node.name %}

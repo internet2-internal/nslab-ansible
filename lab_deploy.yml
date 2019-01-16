@@ -1,0 +1,95 @@
+---
+- name: Create a vswitch
+  hosts: switches
+  tags: switch
+  gather_facts: no
+  tasks:
+  - name: Create the vswitch
+    vmware_vswitch:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      switch_name: "{{ inventory_hostname }}"
+      mtu: 9000
+    delegate_to: localhost
+  - name: Create the portgroup
+    vmware_portgroup:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      switch_name: "{{ inventory_hostname }}"
+      portgroup_name: "{{ inventory_hostname }}"
+      network_policy:
+        promiscuous_mode: true
+        forged_transmits: true
+        mac_changes: true
+      vlan_id: 0
+    delegate_to: localhost
+
+- name: Deploy an ova
+  hosts: vmx
+  tags: ova
+  gather_facts: no
+  tasks:
+  - name: Deploy the vcp ova
+    vmware_deploy_ovf:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      validate_certs: False
+      allow_duplicates: no
+      name: "{{ inventory_hostname }}-vcp"
+      datastore: datastore2
+      ova: ova/vcp_17.3R3.10.ova
+      disk_provisioning: thin
+      power_on: no
+      networks:
+        br-ext: NS-DEV-NAT
+        br-int: "{{ inventory_hostname }}-br-int"
+    delegate_to: localhost
+  - name: Deploy the vfpc ova
+    vmware_deploy_ovf:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      validate_certs: False
+      allow_duplicates: no
+      name: "{{ inventory_hostname }}-vfpc"
+      datastore: datastore2
+      ova: ova/vfpc_17.3R3.10.ova
+      disk_provisioning: thin
+      power_on: no
+      networks:
+        br-ext: NS-DEV-NAT
+        br-int: "{{ inventory_hostname }}-br-int"
+    delegate_to: localhost
+
+- name: Update vmx networking
+  hosts: vmx
+  tags: update_network
+  gather_facts: no
+  tasks:
+  - name: Update vmx networking
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "{{ inventory_hostname }}-vfpc"
+      folder: /
+      datastore: datastore2
+      networks:
+        - name: NS-DEV-NAT
+        - name: "{{ inventory_hostname }}-br-int"
+        - name: "test-vmx1-vmx2"
+          device_type: vmxnet3
+      hardware:
+        num_cpus: 3
+        memory_mb: 8192
+      state: present
+    delegate_to: localhost

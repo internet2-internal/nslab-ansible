@@ -1,0 +1,12 @@
+[switches]
+test-vmx1-br-int
+test-vmx2-br-int
+test-vmx1-vmx2
+
+[vmx]
+test-vmx1
+test-vmx2
+
+[vmware:children]
+switches
+vmx

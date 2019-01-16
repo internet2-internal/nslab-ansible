@@ -1,0 +1,31 @@
+#!/usr/bin/env ansible-playbook
+---
+- name: Create a VM from a template
+  hosts: vmware
+  gather_facts: no
+  tasks:
+  - name: Clone the template
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: testvm_2
+#      template: islet
+      folder: /
+      state: absent
+      force: yes
+#      guest_id: ubuntu64Guest
+#      disk:
+#      - size_gb: 10
+#        type: thin
+#        datastore: datastore2
+#      hardware:
+#        memory_mb: 512
+#        num_cpus: 1
+#        scsi: paravirtual
+#      datacenter: "{{ datacenter_name }}"
+#      cluster: "{{ cluster_name }}"
+#      wait_for_ip_address: yes
+    delegate_to: localhost

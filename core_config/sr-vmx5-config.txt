@@ -39,8 +39,25 @@ system {
         }
     }
 }
-
+chassis {
+    aggregated-devices {
+        ethernet {
+            device-count 10;
+        }
+    }
+}
 interfaces {
+    ae0 {
+        description "sr-vmx7"
+        unit 0 {
+            family inet {
+                address 10.0.0.12/31
+            }
+            family mpls;
+            family iso;
+        }
+    }
+   
     ge-0/0/0 {
         description "sr-vmx4"
         unit 0 {
@@ -64,16 +81,17 @@ interfaces {
     }
    
     ge-0/0/2 {
-        description "sr-vmx7"
-        unit 0 {
-            family inet {
-                address 10.0.0.12/31
-            }
-            family mpls;
-            family iso;
+        description "[ae0]"
+	gigether-options {
+            802.3.ad ae0
         }
     }
-   
+    ge-0/0/3 {
+        description "[ae0]"
+	gigether-options {
+            802.3.ad ae0
+        }
+    }
     fxp0 {
         description "OOB to MGMT Network";
         unit 0 {
@@ -129,6 +147,10 @@ protocols {
             }
         }
         level 1 disable;
+        interface ae0.0 {
+            point-to-point;
+            metric 500;
+        }
         interface ge-0/0/0.0 {
             point-to-point;
             metric 1000;
@@ -137,23 +159,19 @@ protocols {
             point-to-point;
             metric 1000;
         }
-        interface ge-0/0/2.0 {
-            point-to-point;
-            metric 500;
-        }
         interface lo0.0 {
             passive;
         }
     }
     mpls {
+        interface ae0.0;
         interface ge-0/0/0.0;
         interface ge-0/0/1.0;
-        interface ge-0/0/2.0;
     }
     lldp {
+        interface ae0;
         interface ge-0/0/0;
         interface ge-0/0/1;
-        interface ge-0/0/2;
     }
 }
 policy-options {
