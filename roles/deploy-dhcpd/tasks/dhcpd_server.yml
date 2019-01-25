@@ -1,0 +1,12 @@
+---
+# This playbook just apply debops.dhcpd Role to a target node. 
+- name: Infrastructure Services [DHCP server]
+  hosts: dhcpd
+  become: True
+
+  vars_files:
+  - vars-dhcpd.yml
+
+  roles:
+  - role: debops.dhcpd
+    tags: dhcpd

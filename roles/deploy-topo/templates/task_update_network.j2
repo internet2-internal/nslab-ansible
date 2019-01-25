@@ -1,0 +1,33 @@
+  - name: Update vmx networking
+    vmware_guest:
+{%-    raw %}
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+{%    endraw %}
+      validate_certs: False
+      name: "{{ inventory_hostname }}-vfpc"
+      folder: /
+      datastore: datastore2
+      networks:
+        - name: NS-DEV-NAT
+        - name: "{{ inventory_hostname }}-br-int"
+{%      for i in range(1,8) %}
+{%      set dummy = [true] %}
+{%      for switch in nodes[inventory_hostname]['switches'] %}
+{%      if inventory_hostname|string + '-' + i|string in switch %}
+{%      set _ = dummy.append(not dummy.pop()) %}
+        - name: "{{ switch }}"
+          device_type: vmxnet3
+{%      endif %}
+{%      endfor %}
+{%      if dummy[0] %}
+        - name: "DUMMY"
+{%      endif %}
+{%      endfor %}
+      hardware:
+        num_cpus: 3
+        memory_mb: 8192
+      state: present
+    delegate_to: localhost

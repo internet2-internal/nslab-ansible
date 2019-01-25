@@ -1,0 +1,2 @@
+SHA256(ubuntu-bionic-18.04-cloudimg.vmdk)= bdcbc8c4f5cc5f0c755efed0d4ef6363679ff6b4b39a09d117592c064d129ea2
+SHA256(ubuntu-bionic-18.04-cloudimg.ovf)= 737409b7cab56f892a2c7dbee4da57285637ea3cb6d7ec3a5ff569e53df6ebfa

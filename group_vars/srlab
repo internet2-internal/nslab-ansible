@@ -1,0 +1,4 @@
+---
+ansible_connection: local
+model: core-model-sr.yml
+dryrun: True
