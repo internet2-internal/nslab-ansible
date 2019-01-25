@@ -1,0 +1,26 @@
+  - name: Update vmx networking
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "srlab-vmx9-vfpc"
+      folder: /
+      datastore: datastore2
+      networks:
+        - name: NS-DEV-NAT
+        - name: "srlab-vmx9-br-int"
+        - name: "srlab-vmx7-1--srlab-vmx9-1"
+          device_type: vmxnet3
+        - name: "DUMMY"
+        - name: "DUMMY"
+        - name: "DUMMY"
+        - name: "DUMMY"
+        - name: "DUMMY"
+        - name: "DUMMY"
+      hardware:
+        num_cpus: 3
+        memory_mb: 8192
+      state: present
+    delegate_to: localhost

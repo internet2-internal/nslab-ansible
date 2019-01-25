@@ -37,7 +37,7 @@
   gather_facts: no
   vars_files: group_vars/vmware
   tasks:
-  - include_vars: "./nodes.yml"
+  - include_vars: "files/nodes.yml"
   - name: Create the vswitch
     vmware_vswitch:
       hostname: "{{ vcenter_hostname }}"
@@ -81,7 +81,7 @@
       allow_duplicates: no
       name: "{{ inventory_hostname }}-vcp"
       datastore: datastore2
-      ova: ova/vcp_17.3R3.10.ova
+      ova: files/ova/vcp_17.3R3.10.ova
       disk_provisioning: thin
       power_on: no
       networks:
@@ -97,7 +97,7 @@
       allow_duplicates: no
       name: "{{ inventory_hostname }}-vfpc"
       datastore: datastore2
-      ova: ova/vfpc_17.3R3.10.ova
+      ova: files/ova/vfpc_17.3R3.10.ova
       disk_provisioning: thin
       power_on: no
       networks:
@@ -111,7 +111,7 @@
   gather_facts: no
   tasks:
   - name: Sort node switches
-    command: "{{ ansible_python_interpreter }} {{ playbook_dir }}/switch_sort.py {{ playbook_dir }}/nodes.yml"
+    command: "{{ ansible_python_interpreter }} {{ playbook_dir }}/files/switch_sort.py {{ playbook_dir }}/files/nodes.yml"
     args:
       chdir: "{{ playbook_dir }}"
 
@@ -120,11 +120,14 @@
   tags: generate_tasks
   gather_facts: no
   tasks:
-  - include_vars: "./nodes.yml"
+  - include_vars: "files/nodes.yml"
+  - name: Create tasks dir
+    file: path="{{ tasks_dir }}" state=directory
+    run_once: True
   - name: Generate update network task
     template: 
-      src: "./task_update_network.j2"
-      dest: "./tasks/{{ inventory_hostname }}_task.yml"
+      src: "task_update_network.j2"
+      dest: "{{ tasks_dir }}/{{ inventory_hostname }}_task.yml"
     delegate_to: localhost
 
 - name: Update vmx networking
@@ -134,4 +137,4 @@
   vars_files: group_vars/vmware
   tasks:
   - name: Include task
-    include_tasks: "./tasks/{{ inventory_hostname }}_task.yml"
+    include_tasks: "{{ tasks_dir }}/{{ inventory_hostname }}_task.yml"

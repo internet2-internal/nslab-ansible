@@ -1,14 +1,10 @@
 ---
-## First Play
 - hosts: localhost
   name: Create per node data model
   gather_facts: no
   tags: [ model ]
-  vars_files:
-  - "core/{{model|default('core-model.yml')}}"
-  tasks:
-  - name: Create per-node data model from fabric data model
-    template: src=core/core-to-nodes.j2 dest=./nodes.yml
+  roles:
+  - deploy-topo.yml
 
 ## Second Play
 - name: Generate Configuration for all routers
