@@ -1,0 +1,48 @@
+---
+- name: Clone a template
+  hosts: all
+  tags: deploy_iso
+  gather_facts: no
+  vars_files: group_vars/vmware
+  tasks:
+  - name: Clone the template
+    delegate_to: localhost
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+#      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "{{ inventory_hostname }}"
+      datastore: "host 2 - datastore 2"
+      datacenter: "NS Lab"
+#      cluster: "NS Lab"
+      folder: "/"
+      state: poweredon
+      guest_id: ubuntu64Guest
+      template: ubuntu-template
+      disk:
+      - size_gb: 40
+        type: thin
+      hardware:
+        memory_mb: 1024
+        num_cpus: 2
+        scsi: paravirtual
+      networks:
+      - name: NS-DEV-NAT
+        device_type: vmxnet3
+        start_connected: True
+        allow_guest_control: True
+        ip: "{{ ansible_host }}"
+        netmask: 255.255.248.0
+        gateway: 10.39.0.1
+        dns_servers:
+        - 207.75.164.59
+        - 192.52.179.250
+      customization:
+        dns_servers:
+        - 207.75.164.59
+        - 192.52.179.250
+        domain: internet2.edu
+        hostname: "{{ inventory_hostname }}"
+

@@ -1,0 +1,31 @@
+---
+- name: Power on srlab
+  hosts: srlab
+  tags: poweron
+  gather_facts: no
+  vars_files: group_vars/vmware
+  tasks:
+  - name: power on vfpc
+    vmware_guest:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "{{ inventory_hostname }}-vfpc"
+      folder: /
+      datastore: "host 2 - datastore 2"
+      state: poweredon
+    delegate_to: localhost
+  - name: power on vcp
+    vmware_guest:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "{{ inventory_hostname }}-vcp"
+      folder: /
+      datastore: "host 2 - datastore 2"
+      state: poweredon
+    delegate_to: localhost

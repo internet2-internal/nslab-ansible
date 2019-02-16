@@ -1,0 +1,55 @@
+
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx2
+host srlab-vmx2 {
+  hardware ethernet	00:0c:29:7d:da:4b
+  fixed-address		10.0.0.2
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx2
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx5
+host srlab-vmx5 {
+  hardware ethernet	00:0c:29:ff:5b:ba
+  fixed-address		10.0.0.5
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx5
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx3
+host srlab-vmx3 {
+  hardware ethernet	00:0c:29:95:ef:a5
+  fixed-address		10.0.0.3
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx3
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx4
+host srlab-vmx4 {
+  hardware ethernet	00:0c:29:9f:ff:23
+  fixed-address		10.0.0.4
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx4
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx1
+host srlab-vmx1 {
+  hardware ethernet	00:0c:29:49:66:d0
+  fixed-address		10.0.0.1
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx1
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx6
+host srlab-vmx6 {
+  hardware ethernet	00:0c:29:08:e9:4c
+  fixed-address		10.0.0.6
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx6
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx7
+host srlab-vmx7 {
+  hardware ethernet	00:0c:29:f3:da:36
+  fixed-address		10.0.0.7
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx7
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx8
+host srlab-vmx8 {
+  hardware ethernet	00:0c:29:53:ee:9a
+  fixed-address		10.0.0.8
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx8
+# BEGIN ANSIBLE MANAGED BLOCK srlab-vmx9
+host srlab-vmx9 {
+  hardware ethernet	00:0c:29:fe:b1:11
+  fixed-address		10.0.0.9
+}
+# END ANSIBLE MANAGED BLOCK srlab-vmx9

@@ -1,8 +1,8 @@
   - name: Update vmx networking
     vmware_guest:
-      hostname: "{{ vcenter_hostname }}"
-      username: "{{ vcenter_username }}"
-      password: "{{ vcenter_password }}"
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
       esxi_hostname: "{{ esxi_hostname }}"
       validate_certs: False
       name: "srlab-vmx6-vfpc"

@@ -14,7 +14,7 @@ nodes:
         vlan: 0}
       ge-0/0/2.0: {cost: 1000, ip: 10.0.0.22, iso: true, mask: 31, mpls: true, remote: srlab-vmx3,
         vlan: 0}
-    mgmt: 10.39.0.57
+    mgmt: 10.39.0.101
     rid: 192.168.0.1
     sid: 10
     switches: [srlab-vmx1-0--srlab-vmx2-0, srlab-vmx1-1--srlab-vmx4-1, srlab-vmx1-2--srlab-vmx3-2]
@@ -30,7 +30,7 @@ nodes:
         vlan: 0}
       ge-0/0/1.0: {cost: 1000, ip: 10.0.0.4, iso: true, mask: 31, mpls: true, remote: srlab-vmx5,
         vlan: 0}
-    mgmt: 10.39.0.58
+    mgmt: 10.39.0.102
     rid: 192.168.0.2
     sid: 20
     switches: [srlab-vmx1-0--srlab-vmx2-0, srlab-vmx2-1--srlab-vmx5-1]
@@ -46,7 +46,7 @@ nodes:
         vlan: 0}
       ge-0/0/4.0: {cost: 1000, ip: 10.0.0.24, iso: true, mask: 31, mpls: true, remote: srlab-vmx6,
         vlan: 0}
-    mgmt: 10.39.0.59
+    mgmt: 10.39.0.103
     rid: 192.168.0.3
     sid: 30
     switches: [srlab-vmx1-2--srlab-vmx3-2, srlab-vmx3-4--srlab-vmx6-4]
@@ -67,7 +67,7 @@ nodes:
         vlan: 0}
       ge-0/0/3.0: {cost: 1000, ip: 10.0.0.10, iso: true, mask: 31, mpls: true, remote: srlab-vmx6,
         vlan: 0}
-    mgmt: 10.39.0.60
+    mgmt: 10.39.0.104
     rid: 192.168.0.4
     sid: 40
     switches: [srlab-vmx4-0--srlab-vmx5-0, srlab-vmx1-1--srlab-vmx4-1, srlab-vmx4-2--srlab-vmx6-2,
@@ -86,7 +86,7 @@ nodes:
         vlan: 0}
       ge-0/0/1.0: {cost: 1000, ip: 10.0.0.5, iso: true, mask: 31, mpls: true, remote: srlab-vmx2,
         vlan: 0}
-    mgmt: 10.39.0.55
+    mgmt: 10.39.0.105
     rid: 192.168.0.5
     sid: 50
     switches: [srlab-vmx4-0--srlab-vmx5-0, srlab-vmx2-1--srlab-vmx5-1, srlab-vmx5-2--srlab-vmx7-2,
@@ -109,7 +109,7 @@ nodes:
         vlan: 0}
       ge-0/0/4.0: {cost: 1000, ip: 10.0.0.25, iso: true, mask: 31, mpls: true, remote: srlab-vmx3,
         vlan: 0}
-    mgmt: 10.39.0.56
+    mgmt: 10.39.0.106
     rid: 192.168.0.6
     sid: 60
     switches: [srlab-vmx6-0--srlab-vmx7-0, srlab-vmx6-1--srlab-vmx8-1, srlab-vmx4-2--srlab-vmx6-2,
@@ -129,7 +129,7 @@ nodes:
         vlan: 0}
       ge-0/0/1.0: {cost: 1000, ip: 10.0.0.18, iso: true, mask: 31, mpls: true, remote: srlab-vmx9,
         vlan: 0}
-    mgmt: 10.39.0.57
+    mgmt: 10.39.0.107
     rid: 192.168.0.7
     sid: 70
     switches: [srlab-vmx6-0--srlab-vmx7-0, srlab-vmx7-1--srlab-vmx9-1, srlab-vmx5-2--srlab-vmx7-2,
@@ -146,7 +146,7 @@ nodes:
         vlan: 0}
       ge-0/0/1.0: {cost: 1000, ip: 10.0.0.17, iso: true, mask: 31, mpls: true, remote: srlab-vmx6,
         vlan: 0}
-    mgmt: 10.39.0.58
+    mgmt: 10.39.0.108
     rid: 192.168.0.8
     sid: 80
     switches: [srlab-vmx8-0--srlab-vmx9-0, srlab-vmx6-1--srlab-vmx8-1]
@@ -162,7 +162,7 @@ nodes:
         vlan: 0}
       ge-0/0/1.0: {cost: 1000, ip: 10.0.0.19, iso: true, mask: 31, mpls: true, remote: srlab-vmx7,
         vlan: 0}
-    mgmt: 10.39.0.59
+    mgmt: 10.39.0.109
     rid: 192.168.0.9
     sid: 90
     switches: [srlab-vmx8-0--srlab-vmx9-0, srlab-vmx7-1--srlab-vmx9-1]

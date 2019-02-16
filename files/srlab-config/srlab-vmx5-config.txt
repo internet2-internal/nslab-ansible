@@ -96,7 +96,7 @@ interfaces {
         description "OOB to MGMT Network";
         unit 0 {
             family inet {
-                address 10.39.0.55/20;
+                address 10.39.0.105/20;
             }
         }
     }

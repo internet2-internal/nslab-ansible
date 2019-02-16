@@ -106,3 +106,4 @@ pip-selfcheck.json
 .retry
 group_vars/vmware
 *.ova
+*.iso
