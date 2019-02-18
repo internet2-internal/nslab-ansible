@@ -11,15 +11,20 @@
       networks:
         - name: NS-DEV-NAT
         - name: "srlab-vmx3-br-int"
-        - name: "DUMMY"
-        - name: "srlab-vmx1-2--srlab-vmx3-2"
+        - name: "srlab-vmx1-2--srlab-vmx3-0"
+          device_type: vmxnet3
+        - name: "srlab-vmx3-1--srlab-vmx6-4"
           device_type: vmxnet3
         - name: "DUMMY"
-        - name: "srlab-vmx3-4--srlab-vmx6-4"
-          device_type: vmxnet3
+          start_connected: False
         - name: "DUMMY"
+          start_connected: False
         - name: "DUMMY"
+          start_connected: False
         - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
       hardware:
         num_cpus: 3
         memory_mb: 8192

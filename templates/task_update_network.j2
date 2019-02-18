@@ -13,7 +13,7 @@
       networks:
         - name: NS-DEV-NAT
         - name: "{{ inventory_hostname }}-br-int"
-{%      for i in range(1,8) %}
+{%      for i in range(0,7) %}
 {%      set dummy = [true] %}
 {%      for switch in nodes[inventory_hostname]['switches'] %}
 {%      if inventory_hostname|string + '-' + i|string in switch %}
@@ -24,6 +24,7 @@
 {%      endfor %}
 {%      if dummy[0] %}
         - name: "DUMMY"
+          start_connected: False
 {%      endif %}
 {%      endfor %}
       hardware:

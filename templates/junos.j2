@@ -96,7 +96,7 @@ interfaces {
     {{ intf.split('.')[0] }} {
         description "[{{ lag }}]"
 	gigether-options {
-            802.3.ad {{ lag }}
+            802.3ad {{ lag }};
         }
     }
 {% endfor %}
@@ -216,11 +216,12 @@ protocols {
             }
         }
         level 1 disable;
+        level 2 wide-metrics-only;
 {%      for intf, intf_attr in node.links.items()|sort %}
         interface {{ intf }} {
             point-to-point;
 {%          if intf_attr.cost is defined %}
-            metric {{intf_attr.cost }};
+            level 2 metric {{intf_attr.cost }};
 {%          endif %}
         }
 {%      endfor %}

@@ -1,7 +1,7 @@
 ---
 - name: Clone a template
   hosts: all
-  tags: deploy_iso
+  tags: clone
   gather_facts: no
   vars_files: group_vars/vmware
   tasks:
@@ -45,4 +45,3 @@
         - 192.52.179.250
         domain: internet2.edu
         hostname: "{{ inventory_hostname }}"
-

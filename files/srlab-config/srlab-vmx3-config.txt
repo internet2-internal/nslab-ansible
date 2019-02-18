@@ -40,7 +40,7 @@ system {
     }
 }
 interfaces {
-    ge-0/0/2 {
+    ge-0/0/0 {
         description "srlab-vmx1"
         unit 0 {
             family inet {
@@ -51,7 +51,7 @@ interfaces {
         }
     }
    
-    ge-0/0/4 {
+    ge-0/0/1 {
         description "srlab-vmx6"
         unit 0 {
             family inet {
@@ -117,25 +117,26 @@ protocols {
             }
         }
         level 1 disable;
-        interface ge-0/0/2.0 {
+        level 2 wide-metrics-only;
+        interface ge-0/0/0.0 {
             point-to-point;
-            metric 1000;
+            level 2 metric 1000;
         }
-        interface ge-0/0/4.0 {
+        interface ge-0/0/1.0 {
             point-to-point;
-            metric 1000;
+            level 2 metric 1000;
         }
         interface lo0.0 {
             passive;
         }
     }
     mpls {
-        interface ge-0/0/2.0;
-        interface ge-0/0/4.0;
+        interface ge-0/0/0.0;
+        interface ge-0/0/1.0;
     }
     lldp {
-        interface ge-0/0/2;
-        interface ge-0/0/4;
+        interface ge-0/0/0;
+        interface ge-0/0/1;
     }
 }
 policy-options {

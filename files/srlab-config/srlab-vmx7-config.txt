@@ -83,13 +83,13 @@ interfaces {
     ge-0/0/2 {
         description "[ae0]"
 	gigether-options {
-            802.3.ad ae0
+            802.3ad ae0;
         }
     }
     ge-0/0/3 {
         description "[ae0]"
 	gigether-options {
-            802.3.ad ae0
+            802.3ad ae0;
         }
     }
     fxp0 {
@@ -149,17 +149,18 @@ protocols {
             }
         }
         level 1 disable;
+        level 2 wide-metrics-only;
         interface ae0.0 {
             point-to-point;
-            metric 500;
+            level 2 metric 500;
         }
         interface ge-0/0/0.0 {
             point-to-point;
-            metric 1000;
+            level 2 metric 1000;
         }
         interface ge-0/0/1.0 {
             point-to-point;
-            metric 1000;
+            level 2 metric 1000;
         }
         interface lo0.0 {
             passive;

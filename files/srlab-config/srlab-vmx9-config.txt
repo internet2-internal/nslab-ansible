@@ -117,13 +117,14 @@ protocols {
             }
         }
         level 1 disable;
+        level 2 wide-metrics-only;
         interface ge-0/0/0.0 {
             point-to-point;
-            metric 1000;
+            level 2 metric 1000;
         }
         interface ge-0/0/1.0 {
             point-to-point;
-            metric 1000;
+            level 2 metric 1000;
         }
         interface lo0.0 {
             passive;

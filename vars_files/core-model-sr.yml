@@ -75,8 +75,8 @@ switches:
      right: srlab-vmx7, right_port: ge-0/0/3 } 
 
 links:
-  - {left: srlab-vmx1, left_port: ge-0/0/0, left_ip: 10.0.0.0.0,
-      right: srlab-vmx2, right_port: ge-0/0/0, right_ip: 10.0.0.0.1, 
+  - {left: srlab-vmx1, left_port: ge-0/0/0, left_ip: 10.0.0.0,
+      right: srlab-vmx2, right_port: ge-0/0/0, right_ip: 10.0.0.1, 
       mask: 31, cost: 1000, mpls: True, iso: True }
 
   - {left: srlab-vmx1, left_port: ge-0/0/1, left_ip: 10.0.0.2,
@@ -84,14 +84,14 @@ links:
       mask: 31, cost: 1000, mpls: True, iso: True }
 
   - {left: srlab-vmx1, left_port: ge-0/0/2, left_ip: 10.0.0.22,
-      right: srlab-vmx3, right_port: ge-0/0/2, right_ip: 10.0.0.23, 
+      right: srlab-vmx3, right_port: ge-0/0/0, right_ip: 10.0.0.23, 
       mask: 31, cost: 1000, mpls: True, iso: True }
 
   - {left: srlab-vmx2, left_port: ge-0/0/1, left_ip: 10.0.0.4,
       right: srlab-vmx5, right_port: ge-0/0/1, right_ip: 10.0.0.5, 
       mask: 31, cost: 1000, mpls: True, iso: True }
 
-  - {left: srlab-vmx3, left_port: ge-0/0/4, left_ip: 10.0.0.24,
+  - {left: srlab-vmx3, left_port: ge-0/0/1, left_ip: 10.0.0.24,
       right: srlab-vmx6, right_port: ge-0/0/4, right_ip: 10.0.0.25, 
       mask: 31, cost: 1000, mpls: True, iso: True }
 
