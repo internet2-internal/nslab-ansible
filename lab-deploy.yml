@@ -81,7 +81,7 @@
       allow_duplicates: no
       name: "{{ inventory_hostname }}-vcp"
       datastore: "host 2 - datastore 2"
-      ova: files/ova/vcp_17.3R3.10.ova
+      ova: files/ova/vcp_17.4R2.4.ova
       disk_provisioning: thin
       power_on: no
       networks:
@@ -97,7 +97,7 @@
       allow_duplicates: no
       name: "{{ inventory_hostname }}-vfpc"
       datastore: "host 2 - datastore 2"
-      ova: files/ova/vfpc_17.3R3.10.ova
+      ova: files/ova/vfpc_17.4R2.4.ova
       disk_provisioning: thin
       power_on: no
       networks:

@@ -1,0 +1,24 @@
+---
+- name: Deploy an ova
+  hosts: localhost
+  tags: deploy_ova
+  gather_facts: no
+  vars_files: group_vars/vmware
+  tasks:
+  - name: Deploy the vcp ova
+    vmware_deploy_ovf:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_username }}"
+      password: "{{ vcenter_password }}"
+      datacenter: "NS Lab"
+      validate_certs: False
+      allow_duplicates: no
+      name: "test-vcp"
+      datastore: "host 1 - datastore 2"
+      ova: files/ova/vcp_17.4R2.4.ova
+      disk_provisioning: thin
+      power_on: no
+      networks:
+        br-ext: NS-DEV-NAT
+        br-int: DUMMY
+    delegate_to: localhost

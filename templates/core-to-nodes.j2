@@ -18,8 +18,12 @@ nodes:
   {{ node.name }}:
     mgmt: {{ node.mgmt }}
     rid:  {{ node.rid }}
+    rid6:  {{ node.rid6 }}
 {%  if node.sid is defined %}
     sid: {{ node.sid }}
+{%  endif %}
+{%  if node.sid6 is defined %}
+    sid6: {{ node.sid6 }}
 {%  endif %}
 {%  if node.iso is defined %}
     iso: {{ node.iso }}

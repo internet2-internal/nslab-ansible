@@ -17,7 +17,9 @@ system {
         }
     }
     services {
-        ssh;
+        ssh {
+            root-login allow;
+            }
         netconf {
             ssh;
             traceoptions {
@@ -40,6 +42,7 @@ system {
     }
 }
 chassis {
+    network-services enhanced-ip;
     aggregated-devices {
         ethernet {
             device-count 10;
@@ -53,6 +56,7 @@ interfaces {
             family inet {
                 address 10.0.0.12/31
             }
+            family inet6;
             family mpls;
             family iso;
         }
@@ -64,6 +68,7 @@ interfaces {
             family inet {
                 address 10.0.0.7/31
             }
+            family inet6;
             family mpls;
             family iso;
         }
@@ -75,6 +80,7 @@ interfaces {
             family inet {
                 address 10.0.0.5/31
             }
+            family inet6;
             family mpls;
             family iso;
         }
@@ -105,6 +111,10 @@ interfaces {
             family inet {
                 address 192.168.0.5/32;
             }
+            family inet6 {
+                address fec0:0:0:1111::5/128;
+            }
+            
             family iso {
                 address 49.0001.0010.0100.1005.00;
             }
@@ -132,6 +142,9 @@ protocols {
             family inet {               
                 unicast;
             }
+            family inet6 {
+                unicast;
+            }
             family inet-vpn {
                 unicast;
             }
@@ -140,10 +153,11 @@ protocols {
         }
     }
     isis {
-        no-ipv6-routing;
         source-packet-routing {
+            srgb start-label 800000 index-range 100000;
             node-segment {
-                ipv4-index 50;
+                ipv4-index 405;
+                ipv6-index 605;
             }
         }
         level 1 disable;

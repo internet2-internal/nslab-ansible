@@ -23,7 +23,9 @@ system {
         }
     }
     services {
-        ssh;
+        ssh {
+            root-login allow;
+            }
         netconf {
             ssh;
             traceoptions {
@@ -45,15 +47,16 @@ system {
         }
     }
 }
-{% if node.lags %}
 chassis {
+    network-services enhanced-ip;
+{% if node.lags %}
     aggregated-devices {
         ethernet {
             device-count 10;
         }
     }
-}
 {% endif %}
+}
 {#
 **************************************************
 ###         Interfaces configuration        ######
@@ -71,6 +74,9 @@ interfaces {
             family inet {
                 address {{intf_attr.ip}}/{{intf_attr.mask|default('24')}}
             }
+{%          if node.rid6 is defined %}
+            family inet6;
+{%          endif %}
 {#          if intf_attr.mpls is defined #}
             family mpls;
 {#          endif #}
@@ -81,6 +87,9 @@ interfaces {
             family inet {
                 address {{intf_attr.ip}}/{{intf_attr.mask|default('24')}}
             }
+{%          if node.rid6 is defined %}
+            family inet6;
+{%          endif %}
 {%          if intf_attr.mpls is defined %}
             family mpls;
 {%          endif %}
@@ -114,6 +123,11 @@ interfaces {
             family inet {
                 address {{node.rid}}/32;
             }
+{%          if node.rid6 is defined %}
+            family inet6 {
+                address {{node.rid6}}/128;
+            }
+{%          endif %}            
 {%          if node.iso is defined %}
             family iso {
                 address {{node.iso}};
@@ -159,6 +173,11 @@ protocols {
 {%          for af in node.bgp.ibgp.af %}
 {%          if af == 'inet' %}
             family inet {               
+                unicast;
+            }
+{%          endif %}
+{%          if af == 'inet6' %}
+            family inet6 {
                 unicast;
             }
 {%          endif %}
@@ -209,10 +228,15 @@ protocols {
 #}
 {% if node.iso is defined %}
     isis {
-        no-ipv6-routing;
         source-packet-routing {
+{% if node.lags %}
+            srgb start-label 800000 index-range 100000;
+{% endif %}
             node-segment {
                 ipv4-index {{ node.sid }};
+{%              if node.sid6 is defined %}
+                ipv6-index {{ node.sid6 }};
+{%              endif %}
             }
         }
         level 1 disable;

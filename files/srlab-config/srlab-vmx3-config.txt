@@ -17,7 +17,9 @@ system {
         }
     }
     services {
-        ssh;
+        ssh {
+            root-login allow;
+            }
         netconf {
             ssh;
             traceoptions {
@@ -39,6 +41,9 @@ system {
         }
     }
 }
+chassis {
+    network-services enhanced-ip;
+}
 interfaces {
     ge-0/0/0 {
         description "srlab-vmx1"
@@ -46,6 +51,7 @@ interfaces {
             family inet {
                 address 10.0.0.23/31
             }
+            family inet6;
             family mpls;
             family iso;
         }
@@ -57,6 +63,7 @@ interfaces {
             family inet {
                 address 10.0.0.24/31
             }
+            family inet6;
             family mpls;
             family iso;
         }
@@ -75,6 +82,10 @@ interfaces {
             family inet {
                 address 192.168.0.3/32;
             }
+            family inet6 {
+                address fec0:0:0:1111::3/128;
+            }
+            
             family iso {
                 address 49.0001.0010.0100.1003.00;
             }
@@ -102,6 +113,9 @@ protocols {
             family inet {               
                 unicast;
             }
+            family inet6 {
+                unicast;
+            }
             family inet-vpn {
                 unicast;
             }
@@ -110,10 +124,10 @@ protocols {
         }
     }
     isis {
-        no-ipv6-routing;
         source-packet-routing {
             node-segment {
-                ipv4-index 30;
+                ipv4-index 403;
+                ipv6-index 603;
             }
         }
         level 1 disable;

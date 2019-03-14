@@ -107,3 +107,6 @@ pip-selfcheck.json
 group_vars/vmware
 *.ova
 *.iso
+*.vmdk
+*.mf
+*.ovf

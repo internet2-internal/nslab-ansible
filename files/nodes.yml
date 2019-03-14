@@ -13,7 +13,9 @@ nodes:
   srlab-vmx1:
     mgmt: 10.39.0.101
     rid:  192.168.0.1
-    sid: 10
+    rid6:  fec0:0:0:1111::1
+    sid: 401
+    sid6: 601
     iso: 49.0001.0010.0100.1001.00
     lags:
     switches:
@@ -31,12 +33,15 @@ nodes:
             - 192.168.0.7
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx2:
     mgmt: 10.39.0.102
     rid:  192.168.0.2
-    sid: 20
+    rid6:  fec0:0:0:1111::2
+    sid: 402
+    sid6: 602
     iso: 49.0001.0010.0100.1002.00
     lags:
     switches:
@@ -52,12 +57,15 @@ nodes:
             - 192.168.0.7
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx3:
     mgmt: 10.39.0.103
     rid:  192.168.0.3
-    sid: 30
+    rid6:  fec0:0:0:1111::3
+    sid: 403
+    sid6: 603
     iso: 49.0001.0010.0100.1003.00
     lags:
     switches:
@@ -73,12 +81,15 @@ nodes:
             - 192.168.0.7
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx4:
     mgmt: 10.39.0.104
     rid:  192.168.0.4
-    sid: 40
+    rid6:  fec0:0:0:1111::4
+    sid: 404
+    sid6: 604
     iso: 49.0001.0010.0100.1004.00
     lags:
     switches:
@@ -101,12 +112,15 @@ nodes:
             - 192.168.0.9
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx5:
     mgmt: 10.39.0.105
     rid:  192.168.0.5
-    sid: 50
+    rid6:  fec0:0:0:1111::5
+    sid: 405
+    sid6: 605
     iso: 49.0001.0010.0100.1005.00
     lags:
       ge-0/0/2: ae0
@@ -127,12 +141,15 @@ nodes:
             - 192.168.0.7
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx6:
     mgmt: 10.39.0.106
     rid:  192.168.0.6
-    sid: 60
+    rid6:  fec0:0:0:1111::6
+    sid: 406
+    sid6: 606
     iso: 49.0001.0010.0100.1006.00
     lags:
     switches:
@@ -154,12 +171,15 @@ nodes:
             - 192.168.0.7
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx7:
     mgmt: 10.39.0.107
     rid:  192.168.0.7
-    sid: 70
+    rid6:  fec0:0:0:1111::7
+    sid: 407
+    sid6: 607
     iso: 49.0001.0010.0100.1007.00
     lags:
       ge-0/0/2: ae0
@@ -183,12 +203,15 @@ nodes:
             - 192.168.0.9
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx8:
     mgmt: 10.39.0.108
     rid:  192.168.0.8
-    sid: 80
+    rid6:  fec0:0:0:1111::8
+    sid: 408
+    sid6: 608
     iso: 49.0001.0010.0100.1008.00
     lags:
     switches:
@@ -204,12 +227,15 @@ nodes:
             - 192.168.0.7
          af:
             - inet
+            - inet6
             - inet-vpn
 
   srlab-vmx9:
     mgmt: 10.39.0.109
     rid:  192.168.0.9
-    sid: 90
+    rid6:  fec0:0:0:1111::9
+    sid: 409
+    sid6: 609
     iso: 49.0001.0010.0100.1009.00
     lags:
     switches:
@@ -225,4 +251,5 @@ nodes:
             - 192.168.0.7
          af:
             - inet
+            - inet6
             - inet-vpn

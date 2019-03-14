@@ -1,6 +1,5 @@
 ---
-- hosts: srlab
-  name: Create per node data model
+- name: Create per node data model
   gather_facts: no
   tags: [ model ]
   vars_files:

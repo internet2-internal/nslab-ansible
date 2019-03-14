@@ -1,0 +1,22 @@
+---
+- name: Get rpf info
+  hosts: srlab
+  roles:
+  - juniper.junos
+  connection: local
+  vars:
+    ansible_python_interpreter: "{{ playbook_dir }}/venv/bin/python"
+  gather_facts: no
+
+  tasks:
+  - name: rpf
+    juniper_junos_table:
+      file: "ConfigTables.yml"
+      path: "{{ playbook_dir }}/myTables"
+      table: "InterfaceTable"
+      host: "{{ ansible_host }}"
+    register: result
+
+  - name: Print result
+    debug:
+      var: result
