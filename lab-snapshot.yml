@@ -1,6 +1,6 @@
 ---
 - name: Snapshot lab
-  hosts: srlab
+  hosts: "{{ variable_hosts }}"
   tags: snapshot
   gather_facts: no
   vars_files: group_vars/vmware

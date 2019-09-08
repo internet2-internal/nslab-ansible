@@ -1,11 +1,11 @@
 ---
 - name: Delete routers
-  hosts: srlab
-  tags: delete
+  hosts: "{{ variable_hosts }}"
+  tags: delete_nodes
   gather_facts: no
   vars_files: group_vars/vmware
   tasks:
-  - name: power on vcp and vfpc
+  - name: delete vcp and vfpc
     vmware_guest:
       hostname: "{{ vcenter_hostname }}"
       username: "{{ vcenter_username }}"
@@ -23,12 +23,12 @@
     delegate_to: localhost
 
 - name: Delete internode vswitches
-  hosts: srlab
-  tags: delet_node_switches
+  hosts: "{{ variable_hosts }}"
+  tags: delete_node_switches
   gather_facts: no
   vars_files: group_vars/vmware
   tasks:
-  - include_vars: "files/nodes.yml"
+  - include_vars: "files/{{ variable_hosts }}_nodes.yml"
   - name: Delete the vswitch
     vmware_vswitch:
       hostname: "{{ esxi_hostname }}"
@@ -42,7 +42,7 @@
     delegate_to: localhost
 
 - name: Delete node bridge vswitches
-  hosts: srlab
+  hosts: "{{ variable_hosts }}"
   tags: delete_bridge_switches
   gather_facts: no
   vars_files: group_vars/vmware

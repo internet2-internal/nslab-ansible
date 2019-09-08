@@ -1,6 +1,6 @@
 ---
 - name: Power on srlab
-  hosts: srlab
+  hosts: "{{ variable_hosts }}"
   tags: poweron
   gather_facts: no
   vars_files: group_vars/vmware

@@ -1,6 +1,6 @@
 ---
 - name: Push TI-LFA SR configs
-  hosts: srlab
+  hosts: "{{ variable_hosts }}"
   roles:
   - juniper.junos
   gather_facts: no

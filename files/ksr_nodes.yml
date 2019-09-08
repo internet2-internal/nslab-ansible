@@ -1,0 +1,168 @@
+#
+# Nodes in the network
+#
+
+
+---
+
+common:
+    bgp_asn: 65000
+
+nodes:
+
+  ksr-vmx1:
+    mgmt: 10.39.0.201
+    rid:  192.168.0.1
+    rid6:  fec0:0:0:1111::1
+    sid: 401
+    sid6: 601
+    iso: 49.0001.0010.0100.1001.00
+    lags:
+    switches:
+       - ksr-vmx1-0--ksr-vmx2-0
+       - ksr-vmx1-1--ksr-vmx4-1
+       - ksr-vmx1-2--ksr-vmx3-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.0.0, remote: ksr-vmx2, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.2, remote: ksr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.22, remote: ksr-vmx3, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx2:
+    mgmt: 10.39.0.202
+    rid:  192.168.0.2
+    rid6:  fec0:0:0:1111::2
+    sid: 402
+    sid6: 602
+    iso: 49.0001.0010.0100.1002.00
+    lags:
+    switches:
+       - ksr-vmx1-0--ksr-vmx2-0
+       - ksr-vmx2-1--ksr-vmx5-1
+    links:
+      ge-0/0/0.0: { ip: 10.0.0.1, remote: ksr-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.4, remote: ksr-vmx5, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx3:
+    mgmt: 10.39.0.203
+    rid:  192.168.0.3
+    rid6:  fec0:0:0:1111::3
+    sid: 403
+    sid6: 603
+    iso: 49.0001.0010.0100.1003.00
+    lags:
+    switches:
+       - ksr-vmx1-2--ksr-vmx3-0
+       - ksr-vmx3-1--ksr-vmx6-4
+    links:
+      ge-0/0/0.0: { ip: 10.0.0.23, remote: ksr-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.24, remote: ksr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx4:
+    mgmt: 10.39.0.204
+    rid:  192.168.0.4
+    rid6:  fec0:0:0:1111::4
+    sid: 404
+    sid6: 604
+    iso: 49.0001.0010.0100.1004.00
+    lags:
+    switches:
+       - ksr-vmx1-1--ksr-vmx4-1
+       - ksr-vmx4-0--ksr-vmx5-0
+       - ksr-vmx4-2--ksr-vmx6-2
+       - ksr-vmx4-3--ksr-vmx6-3
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.3, remote: ksr-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.6, remote: ksr-vmx5, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.8, remote: ksr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/3.0: { ip: 10.0.0.10, remote: ksr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx5:
+    mgmt: 10.39.0.205
+    rid:  192.168.0.5
+    rid6:  fec0:0:0:1111::5
+    sid: 405
+    sid6: 605
+    iso: 49.0001.0010.0100.1005.00
+    lags:
+      ge-0/0/2: ae0
+      ge-0/0/3: ae0
+    switches:
+       - ksr-vmx2-1--ksr-vmx5-1
+       - ksr-vmx4-0--ksr-vmx5-0
+       - ksr-vmx5-2--ksr-vmx7-2
+       - ksr-vmx5-3--ksr-vmx7-3
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.5, remote: ksr-vmx2, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.7, remote: ksr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ae0.0: { ip: 10.0.0.12, remote: ksr-vmx7, mask: 31, cost: 500, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx6:
+    mgmt: 10.39.0.206
+    rid:  192.168.0.6
+    rid6:  fec0:0:0:1111::6
+    sid: 406
+    sid6: 606
+    iso: 49.0001.0010.0100.1006.00
+    lags:
+    switches:
+       - ksr-vmx3-1--ksr-vmx6-4
+       - ksr-vmx4-2--ksr-vmx6-2
+       - ksr-vmx4-3--ksr-vmx6-3
+       - ksr-vmx6-0--ksr-vmx7-0
+       - ksr-vmx6-1--ksr-vmx8-1
+    links:
+      ge-0/0/4.0: { ip: 10.0.0.25, remote: ksr-vmx3, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.9, remote: ksr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/3.0: { ip: 10.0.0.11, remote: ksr-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.14, remote: ksr-vmx7, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.16, remote: ksr-vmx8, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx7:
+    mgmt: 10.39.0.207
+    rid:  192.168.0.7
+    rid6:  fec0:0:0:1111::7
+    sid: 407
+    sid6: 607
+    iso: 49.0001.0010.0100.1007.00
+    lags:
+      ge-0/0/2: ae0
+      ge-0/0/3: ae0
+    switches:
+       - ksr-vmx6-0--ksr-vmx7-0
+       - ksr-vmx7-1--ksr-vmx9-1
+       - ksr-vmx5-2--ksr-vmx7-2
+       - ksr-vmx5-3--ksr-vmx7-3
+    links:
+      ae0.0: { ip: 10.0.0.13, remote: ksr-vmx5, mask: 31, cost: 500, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.15, remote: ksr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.18, remote: ksr-vmx9, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx8:
+    mgmt: 10.39.0.208
+    rid:  192.168.0.8
+    rid6:  fec0:0:0:1111::8
+    sid: 408
+    sid6: 608
+    iso: 49.0001.0010.0100.1008.00
+    lags:
+    switches:
+       - ksr-vmx6-1--ksr-vmx8-1
+       - ksr-vmx8-0--ksr-vmx9-0
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.17, remote: ksr-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.20, remote: ksr-vmx9, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  ksr-vmx9:
+    mgmt: 10.39.0.209
+    rid:  192.168.0.9
+    rid6:  fec0:0:0:1111::9
+    sid: 409
+    sid6: 609
+    iso: 49.0001.0010.0100.1009.00
+    lags:
+    switches:
+       - ksr-vmx7-1--ksr-vmx9-1
+       - ksr-vmx8-0--ksr-vmx9-0
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.19, remote: ksr-vmx7, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.21, remote: ksr-vmx8, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}

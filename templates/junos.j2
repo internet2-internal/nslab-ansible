@@ -144,6 +144,9 @@ interfaces {
 routing-options {
     router-id {{ node.rid }};
     autonomous-system {{ common.bgp_asn }};
+    forwarding-table {
+        export LOAD-BALANCE;
+    }
     static {
         route 0.0.0.0/0 {
             next-hop 10.39.0.1;
@@ -229,9 +232,7 @@ protocols {
 {% if node.iso is defined %}
     isis {
         source-packet-routing {
-{% if node.lags %}
-            srgb start-label 800000 index-range 100000;
-{% endif %}
+        srgb start-label 16000 index-range 8000;
             node-segment {
                 ipv4-index {{ node.sid }};
 {%              if node.sid6 is defined %}
@@ -300,8 +301,14 @@ protocols {
 ###         Default BGP Export policy        #####
 **************************************************
 #}
-{% if node.bgp.ibgp.rr is not defined  %}
 policy-options {
+    policy-statement LOAD-BALANCE {
+        then {
+            load-balance per-packet;
+        }
+    }
+{% if node.bgp is defined  %}
+{% if node.bgp.ibgp.rr is not defined  %}
     policy-statement __Ansible_Core_export {
         term ebgp {
             from {
@@ -314,5 +321,6 @@ policy-options {
             }
         }
     }
-}
 {%  endif %}
+{%  endif %}
+}

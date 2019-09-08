@@ -1,6 +1,7 @@
 ---
-ansible_connection: local
+#ansible_connection: local
 model: core-model-ksr.yml
-config_dir: files/srlab-config
-tasks_dir: files/srlab-tasks
+config_dir: files/ksr-config
+tasks_dir: files/ksr-tasks
 dryrun: True
+ova_ver: 19.2R1.8

@@ -1,0 +1,32 @@
+  - name: Update vmx networking
+    vmware_guest:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "ksr-vmx4-vfpc"
+      folder: /
+      datastore: datastore2
+      networks:
+        - name: NS-DEV-NAT
+        - name: "ksr-vmx4-br-int"
+        - name: "ksr-vmx4-0--ksr-vmx5-0"
+          device_type: vmxnet3
+        - name: "ksr-vmx1-1--ksr-vmx4-1"
+          device_type: vmxnet3
+        - name: "ksr-vmx4-2--ksr-vmx6-2"
+          device_type: vmxnet3
+        - name: "ksr-vmx4-3--ksr-vmx6-3"
+          device_type: vmxnet3
+        - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
+      hardware:
+        num_cpus: 3
+        memory_mb: 8192
+      state: present
+    delegate_to: localhost

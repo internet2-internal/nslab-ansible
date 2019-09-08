@@ -1,6 +1,6 @@
 ---
 - name: generate dhcpd.hosts entries
-  hosts: srlab
+  hosts: "{{ variable_hosts }}"
   gather_facts: no
   vars_files: group_vars/vmware
   tasks:
