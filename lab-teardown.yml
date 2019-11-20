@@ -3,7 +3,9 @@
   hosts: "{{ variable_hosts }}"
   tags: delete_nodes
   gather_facts: no
-  vars_files: group_vars/vmware
+  vars_files: 
+    - group_vars/vmware
+    - "files/{{ variable_hosts }}_nodes.yml"
   tasks:
   - name: delete vcp and vfpc
     vmware_guest:
@@ -26,9 +28,10 @@
   hosts: "{{ variable_hosts }}"
   tags: delete_node_switches
   gather_facts: no
-  vars_files: group_vars/vmware
+  vars_files: 
+    - group_vars/vmware
+    - "files/{{ variable_hosts }}_nodes.yml"
   tasks:
-  - include_vars: "files/{{ variable_hosts }}_nodes.yml"
   - name: Delete the vswitch
     vmware_vswitch:
       hostname: "{{ esxi_hostname }}"
@@ -45,9 +48,11 @@
   hosts: "{{ variable_hosts }}"
   tags: delete_bridge_switches
   gather_facts: no
-  vars_files: group_vars/vmware
+  vars_files: 
+    - group_vars/vmware
+    - "files/{{ variable_hosts }}_nodes.yml"
   tasks:
-  - name: Create the vswitch
+  - name: Delete the vswitch
     vmware_vswitch:
       hostname: "{{ esxi_hostname }}"
       username: "{{ esxi_username }}"

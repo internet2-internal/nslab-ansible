@@ -26,6 +26,15 @@ system {
         ssh {
             root-login allow;
             }
+        extension-service {
+            request-response {
+                grpc {
+                    clear-text;
+                    max-connections 10;
+                    skip-authentication;
+                }
+            }
+        }
         netconf {
             ssh;
             traceoptions {
@@ -49,7 +58,7 @@ system {
 }
 chassis {
     network-services enhanced-ip;
-{% if node.lags %}
+{% if node.lags is defined %}
     aggregated-devices {
         ethernet {
             device-count 10;
@@ -85,7 +94,9 @@ interfaces {
 {%      else %}
         unit 0 {
             family inet {
+{%              if intf_attr.ip %}
                 address {{intf_attr.ip}}/{{intf_attr.mask|default('24')}}
+{%              endif %}
             }
 {%          if node.rid6 is defined %}
             family inet6;
@@ -100,7 +111,7 @@ interfaces {
     }
 {%      endif %}   
 {% endfor %}
-{% if node.lags %}
+{% if node.lags is defined %}
 {% for intf,lag in node.lags.items()|sort %}
     {{ intf.split('.')[0] }} {
         description "[{{ lag }}]"
@@ -243,12 +254,14 @@ protocols {
         level 1 disable;
         level 2 wide-metrics-only;
 {%      for intf, intf_attr in node.links.items()|sort %}
+{%      if intf_attr.iso is defined %}
         interface {{ intf }} {
             point-to-point;
 {%          if intf_attr.cost is defined %}
             level 2 metric {{intf_attr.cost }};
 {%          endif %}
         }
+{%      endif %}
 {%      endfor %}
         interface lo0.0 {
             passive;

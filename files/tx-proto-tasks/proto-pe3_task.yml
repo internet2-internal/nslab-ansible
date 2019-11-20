@@ -1,0 +1,32 @@
+  - name: Update vmx networking
+    vmware_guest:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "proto-pe3-vfpc"
+      folder: /
+      datastore: datastore2
+      networks:
+        - name: NS-DEV-NAT
+        - name: "proto-pe3-br-int"
+        - name: "proto-p5-1--proto-pe3-0"
+          device_type: vmxnet3
+        - name: "proto-pe3-1--proto-ce2-0"
+          device_type: vmxnet3
+        - name: "proto-pe3-2--proto-pe4-2"
+          device_type: vmxnet3
+        - name: "proto-pe1-3--proto-pe3-3"
+          device_type: vmxnet3
+        - name: "proto-pe3-4--proto-ce4-0"
+          device_type: vmxnet3
+        - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
+      hardware:
+        num_cpus: 3
+        memory_mb: 8192
+      state: present
+    delegate_to: localhost

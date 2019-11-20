@@ -1,0 +1,211 @@
+
+<!--
+
+********************************************************************************
+*                                                                              *
+* WARNING: THIS IS A TEMPLATE virsh XML file based on user inputs when the     *
+* included QCOW2 image was created.                                            *
+*                                                                              *
+* Changes to this xml configuration should be made using:                      *
+*   virsh edit <name>                                                          *
+* or other application using the libvirt API.                                  *
+*                                                                              *
+* This virsh XM was verified on CentOS release 6.6 (Final) and                 *
+* Ubuntu 14.04.3 LTS.                                                          *
+*                                                                              *
+********************************************************************************
+
+-->
+
+
+<domain type='kvm' id='1' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
+  <name>IOS-XRv-9000_vpe_ahoang_virsh</name>
+  <uuid>4576dabb-4393-4a9d-8eb6-a1fe7f5e99af</uuid>
+  <title>com.cisco.ios-xrv9000</title>
+  <memory unit='MB'>20480</memory>
+  <currentMemory unit='MB'>20480</currentMemory>
+  <vcpu placement='static' cpuset="">4</vcpu>
+  <cpu mode='host-passthrough'/>
+
+  <!-- HugeSection (for huge page support) -->
+
+  <!-- NumaSection (for numa support) -->
+
+  <os>
+    <type arch='x86_64' machine='pc'>hvm</type>
+    <boot dev='hd'/>
+    <bootmenu enable='yes'/>
+  </os>
+  <features>
+    <acpi/>
+    <apic/>
+    <pae/>
+  </features>
+  <clock offset='utc'/>
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>restart</on_crash>
+  <devices>
+    <emulator>/usr/bin/kvm</emulator>
+
+    <!-- DiskSection -->
+
+    <!-- HDA Disk -->
+    <disk type='file' device='disk'>
+     <driver name='qemu' type='qcow2'/>
+     <source file='/san2/prod/7.0.1/xrv9k/ws/workdir-ahoang/disk1.qcow2'/>
+     <target dev='vda' bus='virtio'/>
+     <alias name='virtio-disk0'/>
+    </disk>
+
+    <!-- CdromSection -->
+
+     <!-- CDROM HDB Disk -->
+     <disk type='file' device='cdrom'>
+      <driver name='qemu' type='raw'/>
+      <source file='/san2/prod/7.0.1/xrv9k/ws/workdir-ahoang/xrv9k-fullk9-x.iso.baked'/>
+      <target dev='hdc' bus='ide'/>
+      <alias name='ide-cdrom'/>
+     </disk>
+
+    <!-- BootstrapSection -->
+
+    <!-- Example Bootstrap CLI ISO -->
+    <!-- <disk type='file' device='cdrom'>                 -->
+    <!--  <driver name='qemu' type='raw'/>                 -->
+    <!--  <source file='<ISO with file iosxr_config.txt'/> -->
+    <!--  <target dev='vdc' bus='virtio'/>                 -->
+    <!--  <readonly/>                                      -->
+    <!--  <alias name='bootstrap_CLI'/>                    -->
+    <!-- </disk>                                           -->
+
+    <controller type='ide' index='0'>
+      <alias name='ide0'/>
+    </controller>
+
+    <!-- HostInterfaceSection (order: mgmt/ha/development) -->
+
+    <!-- Host Interface 1 -->
+    <interface type='bridge'>
+      <mac address='52:46:19:E4:68:A9'/>
+      <source bridge='ahoangLxBr1'/>
+      <target dev='ahoangLx1'/>
+      <model type='virtio'/>
+      <driver name='qemu'>
+      <!-- Uncomment the below to enable -->
+      <!--host  csum='off' /-->
+      <!-- Uncomment the below to enable -->
+      <!-- guest  csum='off' /-->
+      </driver>
+      <alias name='hostnet0'/>
+    </interface>
+
+    <!-- Host Interface 2 -->
+    <interface type='bridge'>
+      <mac address='52:46:61:DD:B1:D9'/>
+      <source bridge='ahoangLxBr2'/>
+      <target dev='ahoangLx2'/>
+      <model type='virtio'/>
+      <driver name='qemu'>
+      <!-- Uncomment the below to enable -->
+      <!--host  csum='off' /-->
+      <!-- Uncomment the below to enable -->
+      <!-- guest  csum='off' /-->
+      </driver>
+      <alias name='hostnet1'/>
+    </interface>
+
+    <!-- Host Interface 3 -->
+    <interface type='bridge'>
+      <mac address='52:46:42:9C:8A:A4'/>
+      <source bridge='virbr0'/>
+      <target dev='ahoangLx3'/>
+      <model type='virtio'/>
+      <driver name='qemu'>
+      <!-- Uncomment the below to enable -->
+      <!--host  csum='off' /-->
+      <!-- Uncomment the below to enable -->
+      <!-- guest  csum='off' /-->
+      </driver>
+      <alias name='hostnet2'/>
+    </interface>
+
+    <!-- DataInterfaceSection (order: GIGE0, GIGE1 .. etc) -->
+
+    <!-- Data Interface 1 -->
+    <interface type='bridge'>
+      <mac address='52:46:0F:3D:E9:FA'/>
+      <source bridge='ahoangBr1'/>
+      <target dev='ahoangXr1'/>
+      <model type='e1000'/>
+      <driver >
+      </driver>
+      <alias name='datanet0'/>
+    </interface>
+
+    <!-- Data Interface 2 -->
+    <interface type='bridge'>
+      <mac address='52:46:BC:39:3E:5C'/>
+      <source bridge='ahoangBr2'/>
+      <target dev='ahoangXr2'/>
+      <model type='e1000'/>
+      <driver >
+      </driver>
+      <alias name='datanet1'/>
+    </interface>
+
+    <!-- Data Interface 3 -->
+    <interface type='bridge'>
+      <mac address='52:46:1C:51:80:29'/>
+      <source bridge='ahoangBr3'/>
+      <target dev='ahoangXr3'/>
+      <model type='e1000'/>
+      <driver >
+      </driver>
+      <alias name='datanet2'/>
+    </interface>
+
+    <!-- SerialPortSection -->
+    <!-- Use the following to view or create serial ports: -->
+    <!--   virsh qemu-monitor-command  -hmp "info chardev" -->
+
+    <!-- Access: XR Console (telnet localhost 11370) -->
+    <serial type='tcp'>
+       <source mode="bind" host="0.0.0.0" service="11370"/>
+       <protocol type="telnet"/>
+       <target port="0"/>
+    </serial>
+    <!-- Access: XR Aux (telnet localhost 13867) -->
+    <serial type='tcp'>
+       <source mode="bind" host="0.0.0.0" service="13867"/>
+       <protocol type="telnet"/>
+       <target port="1"/>
+    </serial>
+    <!-- Access: Admin / Calvados (telnet localhost 13035) -->
+    <serial type='tcp'>
+       <source mode="bind" host="0.0.0.0" service="13035"/>
+       <protocol type="telnet"/>
+       <target port="2"/>
+    </serial>
+    <!-- Access: HOST VM (telnet localhost 14029)  -->
+    <serial type='tcp'>
+       <source mode="bind" host="0.0.0.0" service="14029"/>
+       <protocol type="telnet"/>
+       <target port="3"/>
+    </serial>
+
+  <!-- virsh console instead of telnet for first serial port -->
+  <!-- <console type='pty'> -->
+  <!--  <target type='serial' port='0'/> -->
+  <!-- </console> -->
+
+  </devices>
+  <qemu:commandline>
+     <!-- Add extra monitor port for the virsh monitor tab -->
+     <qemu:arg value='-chardev'/>
+     <qemu:arg value='socket,id=monitor0,host=0.0.0.0,port=13140,ipv4,server,nowait,telnet'/>
+     <qemu:arg value='-monitor'/>
+     <qemu:arg value='chardev:monitor0'/>
+     <!-- OptionalArgs -->
+  </qemu:commandline>
+</domain>

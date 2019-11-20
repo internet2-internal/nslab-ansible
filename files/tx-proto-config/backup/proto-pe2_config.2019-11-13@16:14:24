@@ -1,0 +1,121 @@
+set version 20190606.224121_builder.r1033375
+set system host-name proto-pe2
+set system root-authentication encrypted-password "$5$mcE0Hfiq$JfBeC3QSAvnd1tjqlOhlYXDgVrwvd6S4G3oVj5wiMO7"
+set system login user salt uid 2001
+set system login user salt class super-user
+set system login user salt authentication encrypted-password "$5$yp7ziGTI$F5F.6AUlR8hDK2JIsw5WRrTLex/yTCWH3iSR1Auk293"
+set system login user salt authentication ssh-rsa "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCjxY2hLZ+ju5wdK4GYNhKGgnS8EWLBoEVpo+xQkhDzkTiBx3HGAnmARcVV0B9MqrHZl1omdnirJeygWzVbVY4yPUqGgEcUsTTq9fvK4AjTwtaoB5txAosaOnZq0zewmuZ6EMi6E3RND6A3FGXkf1Il2jg3I8k/dGqdyFI80B7sWy90fk+EqsGMPxVc+l5vAtY2jm84ellxxzBsulxfCSKPH86hZ1GqZ8A1ZBWITu15NjQw0aGssSYGMMTa1T8eFyY4hHWqqdwgOlODg9mZwwP1JdJH79SRoTOjqGGixuAFDGAgH3fNX6u8wTmYya/z7WXH6B2XwiiaZYdcyEbMLPZt"
+set system services ssh root-login allow
+set system services extension-service request-response grpc clear-text
+set system services extension-service request-response grpc max-connections 10
+set system services extension-service request-response grpc skip-authentication
+set system services netconf ssh
+set system services netconf traceoptions file nc.txt
+set system services netconf traceoptions file size 1m
+set system services netconf traceoptions file world-readable
+set system services netconf traceoptions flag all
+set system no-redirects
+set system syslog user * any emergency
+set system syslog file messages any any
+set system syslog file messages authorization info
+set system syslog file interactive-commands interactive-commands any
+set chassis aggregated-devices ethernet device-count 10
+set chassis network-services enhanced-ip
+set interfaces ge-0/0/0 gigether-options 802.3ad ae0
+set interfaces ge-0/0/1 description proto-pe4
+set interfaces ge-0/0/1 unit 0 family inet address 10.0.24.2/24
+set interfaces ge-0/0/1 unit 0 family iso
+set interfaces ge-0/0/1 unit 0 family inet6
+set interfaces ge-0/0/1 unit 0 family mpls
+set interfaces ge-0/0/2 description proto-pe1
+set interfaces ge-0/0/2 unit 0 family inet address 10.0.12.2/24
+set interfaces ge-0/0/2 unit 0 family iso
+set interfaces ge-0/0/2 unit 0 family inet6
+set interfaces ge-0/0/2 unit 0 family mpls
+set interfaces ge-0/0/3 description proto-ce3
+set interfaces ge-0/0/3 unit 0 family inet address 192.168.33.2/24
+set interfaces ge-0/0/3 unit 0 family inet6
+set interfaces ae0 vlan-tagging
+set interfaces ae0 encapsulation flexible-ethernet-services
+set interfaces ae0 esi 00:11:11:11:11:11:11:11:11:11
+set interfaces ae0 esi all-active
+set interfaces ae0 aggregated-ether-options lacp active
+set interfaces ae0 aggregated-ether-options lacp system-id 00:01:02:03:04:05
+set interfaces ae0 unit 0 encapsulation vlan-bridge
+set interfaces ae0 unit 0 vlan-id 100
+set interfaces fxp0 description "OOB to MGMT Network"
+set interfaces fxp0 unit 0 family inet address 10.39.0.162/20
+set interfaces lo0 unit 0 family inet address 2.2.2.2/32
+set interfaces lo0 unit 0 family iso address 49.0001.0010.0100.1002.00
+set interfaces lo0 unit 0 family inet6 address fec0:0:0:1111::2/128
+set policy-options policy-statement LOAD-BALANCE then load-balance per-packet
+set policy-options policy-statement color-import then resolution-map color
+set policy-options policy-statement color200 term 0 then community add color200
+set policy-options policy-statement color200 term 0 then community add target200
+set policy-options policy-statement color200 term 0 then accept
+set policy-options community color200 members color:0:200
+set policy-options community target200 members target:200:200
+set policy-options resolution-map color mode ip-color
+set routing-instances evpn instance-type evpn
+set routing-instances evpn protocols evpn
+set routing-instances evpn vlan-id 100
+set routing-instances evpn interface ae0.0
+set routing-instances evpn route-distinguisher 2.2.2.2:10
+set routing-instances evpn vrf-target target:10:10
+set routing-instances l3vpn instance-type vrf
+set routing-instances l3vpn protocols bgp group ebgp type external
+set routing-instances l3vpn protocols bgp group ebgp local-address 192.168.33.2
+set routing-instances l3vpn protocols bgp group ebgp family inet unicast
+set routing-instances l3vpn protocols bgp group ebgp peer-as 65033
+set routing-instances l3vpn protocols bgp group ebgp neighbor 192.168.33.33
+set routing-instances l3vpn interface ge-0/0/3.0
+set routing-instances l3vpn route-distinguisher 2.2.2.2:200
+set routing-instances l3vpn vrf-target target:200:200
+set routing-instances l3vpn vrf-table-label
+set routing-options static route 0.0.0.0/0 next-hop 10.39.0.1
+set routing-options static route 0.0.0.0/0 no-readvertise
+set routing-options static route 0.0.0.0/0 preference 255
+set routing-options forwarding-table export LOAD-BALANCE
+set routing-options forwarding-table chained-composite-next-hop ingress evpn
+set routing-options router-id 2.2.2.2
+set routing-options autonomous-system 65000
+set protocols isis backup-spf-options use-post-convergence-lfa
+set protocols isis traffic-engineering igp-topology
+set protocols isis source-packet-routing srgb start-label 16000
+set protocols isis source-packet-routing srgb index-range 8000
+set protocols isis source-packet-routing node-segment ipv4-index 402
+set protocols isis source-packet-routing node-segment ipv6-index 602
+set protocols isis level 1 disable
+set protocols isis level 2 wide-metrics-only
+set protocols isis interface ge-0/0/1.0 point-to-point
+set protocols isis interface ge-0/0/1.0 level 2 metric 1000
+set protocols isis interface ge-0/0/1.0 level 2 post-convergence-lfa node-protection
+set protocols isis interface ge-0/0/2.0 point-to-point
+set protocols isis interface ge-0/0/2.0 level 2 metric 1000
+set protocols isis interface ge-0/0/2.0 level 2 post-convergence-lfa node-protection
+set protocols isis interface lo0.0 passive
+set protocols mpls icmp-tunneling
+set protocols mpls interface ge-0/0/0.0
+set protocols mpls interface ge-0/0/1.0
+set protocols mpls interface ge-0/0/2.0
+set protocols source-packet-routing segment-list via-p5-pe3 auto-translate
+set protocols source-packet-routing segment-list via-p5-pe3 hop1 ip-address 5.5.5.5
+set protocols source-packet-routing segment-list via-p5-pe3 hop1 label-type node
+set protocols source-packet-routing segment-list via-p5-pe3 hop2 ip-address 3.3.3.3
+set protocols source-packet-routing segment-list via-p5-pe3 hop2 label-type node
+set protocols source-packet-routing source-routing-path via-p5-pe3 to 3.3.3.3
+set protocols source-packet-routing source-routing-path via-p5-pe3 color 200
+set protocols source-packet-routing source-routing-path via-p5-pe3 primary via-p5-pe3
+set protocols source-packet-routing inherit-label-nexthops
+set protocols bgp group EVPN-PE type internal
+set protocols bgp group EVPN-PE local-address 2.2.2.2
+set protocols bgp group EVPN-PE import color-import
+set protocols bgp group EVPN-PE family inet-vpn unicast
+set protocols bgp group EVPN-PE family evpn signaling
+set protocols bgp group EVPN-PE neighbor 1.1.1.1
+set protocols bgp group EVPN-PE neighbor 3.3.3.3
+set protocols bgp group EVPN-PE neighbor 4.4.4.4
+set protocols lldp interface ge-0/0/0
+set protocols lldp interface ge-0/0/1
+set protocols lldp interface ge-0/0/2
+set protocols lldp interface ge-0/0/3

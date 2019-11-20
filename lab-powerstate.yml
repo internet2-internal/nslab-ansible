@@ -1,7 +1,6 @@
 ---
 - name: Power on srlab
   hosts: "{{ variable_hosts }}"
-  tags: poweron
   gather_facts: no
   vars_files: group_vars/vmware
   tasks:
@@ -15,7 +14,7 @@
       name: "{{ item }}"
       folder: /
       datastore: "host 2 - datastore 2"
-      state: poweredon
+      state: "{{ powerstate }}"
     loop:
     - "{{ inventory_hostname }}-vcp"
     - "{{ inventory_hostname }}-vfpc"

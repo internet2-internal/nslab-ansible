@@ -110,3 +110,5 @@ group_vars/vmware
 *.vmdk
 *.mf
 *.ovf
+*.tar
+*.qcow2

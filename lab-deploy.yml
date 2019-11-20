@@ -60,10 +60,10 @@
       switch_name: "{{ item }}"
       portgroup_name: "{{ item }}"
       network_policy:
-        promiscuous_mode: true
-        forged_transmits: true
-        mac_changes: true
-      vlan_id: 0
+        promiscuous_mode: True
+        forged_transmits: True
+        mac_changes: True
+      vlan_id: 4095
     loop: "{{ nodes[inventory_hostname]['switches'] }}"
     delegate_to: localhost
 

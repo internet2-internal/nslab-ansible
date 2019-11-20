@@ -1,0 +1,43 @@
+set version 20190606.224121_builder.r1033375
+set system host-name proto-ce2
+set system root-authentication encrypted-password "$5$mcE0Hfiq$JfBeC3QSAvnd1tjqlOhlYXDgVrwvd6S4G3oVj5wiMO7"
+set system login user salt uid 2001
+set system login user salt class super-user
+set system login user salt authentication encrypted-password "$5$yp7ziGTI$F5F.6AUlR8hDK2JIsw5WRrTLex/yTCWH3iSR1Auk293"
+set system login user salt authentication ssh-rsa "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCjxY2hLZ+ju5wdK4GYNhKGgnS8EWLBoEVpo+xQkhDzkTiBx3HGAnmARcVV0B9MqrHZl1omdnirJeygWzVbVY4yPUqGgEcUsTTq9fvK4AjTwtaoB5txAosaOnZq0zewmuZ6EMi6E3RND6A3FGXkf1Il2jg3I8k/dGqdyFI80B7sWy90fk+EqsGMPxVc+l5vAtY2jm84ellxxzBsulxfCSKPH86hZ1GqZ8A1ZBWITu15NjQw0aGssSYGMMTa1T8eFyY4hHWqqdwgOlODg9mZwwP1JdJH79SRoTOjqGGixuAFDGAgH3fNX6u8wTmYya/z7WXH6B2XwiiaZYdcyEbMLPZt"
+set system services ssh root-login allow
+set system services extension-service request-response grpc clear-text
+set system services extension-service request-response grpc max-connections 10
+set system services extension-service request-response grpc skip-authentication
+set system services netconf ssh
+set system services netconf traceoptions file nc.txt
+set system services netconf traceoptions file size 1m
+set system services netconf traceoptions file world-readable
+set system services netconf traceoptions flag all
+set system no-redirects
+set system syslog user * any emergency
+set system syslog file messages any any
+set system syslog file messages authorization info
+set system syslog file interactive-commands interactive-commands any
+set chassis network-services enhanced-ip
+set interfaces ge-0/0/0 description proto-pe3
+set interfaces ge-0/0/0 unit 0 family inet
+set interfaces ge-0/0/0 unit 0 family inet6
+set interfaces ge-0/0/1 description proto-pe4
+set interfaces ge-0/0/1 unit 0 family inet
+set interfaces ge-0/0/1 unit 0 family inet6
+set interfaces fxp0 description "OOB to MGMT Network"
+set interfaces fxp0 unit 0 family inet address 10.39.0.167/20
+set interfaces lo0 unit 0 family inet address 22.22.22.22/32
+set interfaces lo0 unit 0 family inet6 address fec0:0:0:1111::22/128
+set policy-options policy-statement LOAD-BALANCE then load-balance per-packet
+set routing-options static route 0.0.0.0/0 next-hop 10.39.0.1
+set routing-options static route 0.0.0.0/0 no-readvertise
+set routing-options static route 0.0.0.0/0 preference 255
+set routing-options forwarding-table export LOAD-BALANCE
+set routing-options router-id 22.22.22.22
+set routing-options autonomous-system 65000
+set protocols mpls interface ge-0/0/0.0
+set protocols mpls interface ge-0/0/1.0
+set protocols lldp interface ge-0/0/0
+set protocols lldp interface ge-0/0/1

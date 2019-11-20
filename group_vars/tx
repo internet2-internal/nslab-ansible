@@ -1,0 +1,7 @@
+---
+#ansible_connection: local
+model: core-model-tx.yml
+config_dir: files/tx-config
+tasks_dir: files/tx-tasks
+dryrun: True
+ova_ver: 19.2R1.8

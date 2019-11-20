@@ -28,6 +28,7 @@ nodes:
 {%  if node.iso is defined %}
     iso: {{ node.iso }}
 {%  endif %}
+{%  if node.lags is defined %}
     lags:
 {%    for lag in lags %}
 {%    if lag.node == node.name %}
@@ -36,6 +37,7 @@ nodes:
 {%      endfor %}
 {%  endif %}
 {%  endfor %}
+{%  endif %}
     switches:
 {%   for link in links %}
 {%     if "ae" not in link.left_port %}
@@ -47,6 +49,7 @@ nodes:
 {%     endif %}
 {%     endif %}
 {%   endfor %}
+{%  if node.switches is defined %}
 {%   for link in switches %}
 {%     if link.right == node.name %}
        {{ switch_dict(link.left, link.left_port, link.right, link.right_port) }}
@@ -55,6 +58,7 @@ nodes:
        {{ switch_dict(link.left, link.left_port, link.right, link.right_port) }}
 {%     endif %}
 {%   endfor %}
+{%  endif %}
     links:
 {%   for link in links %}
 {%     if link.left == node.name %}

@@ -1,0 +1,137 @@
+#
+# Nodes in the network
+#
+
+
+---
+
+common:
+    bgp_asn: 65000
+
+nodes:
+
+  proto-pe1:
+    mgmt: 10.39.0.161
+    rid:  1.1.1.1
+    rid6:  fec0:0:0:1111::1
+    sid: 401
+    sid6: 601
+    iso: 49.0001.0010.0100.1001.00
+    switches:
+       - proto-pe1-0--proto-ce1-0
+       - proto-pe1-1--proto-p5-0
+       - proto-pe1-2--proto-pe2-2
+       - proto-pe1-3--proto-pe3-3
+    links:
+      ge-0/0/0.0: { ip: , remote: proto-ce1, mask: 24, cost: 1000, vlan: 0}
+      ge-0/0/1.0: { ip: 10.0.15.1, remote: proto-p5, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.12.1, remote: proto-pe2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/3.0: { ip: 10.0.13.1, remote: proto-pe3, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  proto-pe2:
+    mgmt: 10.39.0.162
+    rid:  2.2.2.2
+    rid6:  fec0:0:0:1111::2
+    sid: 402
+    sid6: 602
+    iso: 49.0001.0010.0100.1002.00
+    switches:
+       - proto-pe2-0--proto-ce1-1
+       - proto-pe2-3--proto-ce3-0
+       - proto-pe1-2--proto-pe2-2
+       - proto-pe2-1--proto-pe4-0
+    links:
+      ge-0/0/0.0: { ip: , remote: proto-ce1, mask: 24, cost: 1000, vlan: 0}
+      ge-0/0/3.0: { ip: 192.168.33.2, remote: proto-ce3, mask: 24, cost: 1000, vlan: 0}
+      ge-0/0/2.0: { ip: 10.0.12.2, remote: proto-pe1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.24.2, remote: proto-pe4, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  proto-pe3:
+    mgmt: 10.39.0.163
+    rid:  3.3.3.3
+    rid6:  fec0:0:0:1111::3
+    sid: 403
+    sid6: 603
+    iso: 49.0001.0010.0100.1003.00
+    switches:
+       - proto-pe1-3--proto-pe3-3
+       - proto-p5-1--proto-pe3-0
+       - proto-pe3-2--proto-pe4-2
+       - proto-pe3-1--proto-ce2-0
+       - proto-pe3-4--proto-ce4-0
+    links:
+      ge-0/0/3.0: { ip: 10.0.13.3, remote: proto-pe1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.35.3, remote: proto-p5, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.34.3, remote: proto-pe4, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: , remote: proto-ce2, mask: 24, cost: 1000, vlan: 0}
+      ge-0/0/4.0: { ip: 192.168.44.3, remote: proto-ce4, mask: 24, cost: 1000, vlan: 0}
+
+  proto-pe4:
+    mgmt: 10.39.0.164
+    rid:  4.4.4.4
+    rid6:  fec0:0:0:1111::4
+    sid: 404
+    sid6: 604
+    iso: 49.0001.0010.0100.1004.00
+    switches:
+       - proto-pe2-1--proto-pe4-0
+       - proto-pe3-2--proto-pe4-2
+       - proto-pe4-1--proto-ce2-1
+    links:
+      ge-0/0/0.0: { ip: 10.0.24.4, remote: proto-pe2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.34.4, remote: proto-pe3, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: , remote: proto-ce2, mask: 24, cost: 1000, vlan: 0}
+
+  proto-p5:
+    mgmt: 10.39.0.165
+    rid:  5.5.5.5
+    rid6:  fec0:0:0:1111::5
+    sid: 405
+    sid6: 605
+    iso: 49.0001.0010.0100.1005.00
+    switches:
+       - proto-pe1-1--proto-p5-0
+       - proto-p5-1--proto-pe3-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.15.5, remote: proto-pe1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.35.5, remote: proto-pe3, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  proto-ce1:
+    mgmt: 10.39.0.166
+    rid:  11.11.11.11
+    rid6:  fec0:0:0:1111::11
+    switches:
+       - proto-pe1-0--proto-ce1-0
+       - proto-pe2-0--proto-ce1-1
+    links:
+      ge-0/0/0.0: { ip: , remote: proto-pe1, mask: 24, cost: 1000, vlan: 0}
+      ge-0/0/1.0: { ip: , remote: proto-pe2, mask: 24, cost: 1000, vlan: 0}
+
+  proto-ce2:
+    mgmt: 10.39.0.167
+    rid:  22.22.22.22
+    rid6:  fec0:0:0:1111::22
+    switches:
+       - proto-pe3-1--proto-ce2-0
+       - proto-pe4-1--proto-ce2-1
+    links:
+      ge-0/0/0.0: { ip: , remote: proto-pe3, mask: 24, cost: 1000, vlan: 0}
+      ge-0/0/1.0: { ip: , remote: proto-pe4, mask: 24, cost: 1000, vlan: 0}
+
+  proto-ce3:
+    mgmt: 10.39.0.168
+    rid:  33.33.33.33
+    rid6:  fec0:0:0:1111::22
+    switches:
+       - proto-pe2-3--proto-ce3-0
+    links:
+      ge-0/0/0.0: { ip: 192.168.33.33, remote: proto-pe2, mask: 24, cost: 1000, vlan: 0}
+
+  proto-ce4:
+    mgmt: 10.39.0.169
+    rid:  44.44.44.44
+    rid6:  fec0:0:0:1111::22
+    switches:
+       - proto-pe3-4--proto-ce4-0
+    links:
+      ge-0/0/0.0: { ip: 192.168.44.44, remote: proto-pe3, mask: 24, cost: 1000, vlan: 0}

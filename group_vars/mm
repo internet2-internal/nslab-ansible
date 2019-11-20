@@ -1,0 +1,7 @@
+---
+#ansible_connection: local
+model: core-model-mm.yml
+config_dir: files/mm-config
+tasks_dir: files/mm-tasks
+dryrun: True
+ova_ver: 19.2R1.8

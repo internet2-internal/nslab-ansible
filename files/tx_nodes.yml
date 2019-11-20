@@ -1,0 +1,63 @@
+#
+# Nodes in the network
+#
+
+
+---
+
+common:
+    bgp_asn: 65000
+
+nodes:
+
+  tx-i2-1:
+    mgmt: 10.39.0.154
+    rid:  4.4.4.4
+    rid6:  fec0:0:0:1111::4
+    sid: 404
+    sid6: 604
+    iso: 49.0001.0010.0100.1004.00
+    switches:
+       - tx-i2-1-1--tx-i2-2-0
+    links:
+      ge-0/0/1.0: { ip: 10.0.23.2, remote: tx-i2-2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  tx-i2-2:
+    mgmt: 10.39.0.155
+    rid:  5.5.5.5
+    rid6:  fec0:0:0:1111::5
+    sid: 405
+    sid6: 605
+    iso: 49.0001.0010.0100.1005.00
+    switches:
+       - tx-i2-1-1--tx-i2-2-0
+       - tx-i2-2-1--tx-connB-1-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.23.3, remote: tx-i2-1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 192.168.56.5, remote: tx-connB-1, mask: 24, cost: 1000, vlan: 0, mpls: True}
+
+  tx-connB-1:
+    mgmt: 10.39.0.156
+    rid:  6.6.6.6
+    rid6:  fec0:0:0:1111::6
+    sid: 406
+    sid6: 606
+    iso: 49.0001.0010.0100.1006.00
+    switches:
+       - tx-i2-2-1--tx-connB-1-0
+       - tx-connB-1-1--tx-connB-2-0
+    links:
+      ge-0/0/0.0: { ip: 192.168.56.6, remote: tx-i2-2, mask: 24, cost: 1000, vlan: 0, mpls: True}
+      ge-0/0/1.0: { ip: 10.0.67.6, remote: tx-connB-2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  tx-connB-2:
+    mgmt: 10.39.0.157
+    rid:  7.7.7.7
+    rid6:  fec0:0:0:1111::7
+    sid: 407
+    sid6: 607
+    iso: 49.0001.0010.0100.1007.00
+    switches:
+       - tx-connB-1-1--tx-connB-2-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.67.7, remote: tx-connB-1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}

@@ -1,0 +1,41 @@
+common: {bgp_asn: 65000}
+nodes:
+  mm-vmx1:
+    iso: 49.0001.0010.0100.1001.00
+    links:
+      ge-0/0/0.0: {cost: 1000, ip: 10.0.0.0, iso: true, mask: 31, mpls: true, remote: mm-vmx2,
+        vlan: 0}
+      ge-0/0/1.0: {cost: 1000, ip: 10.0.0.2, iso: true, mask: 31, mpls: true, remote: mm-vmx3,
+        vlan: 0}
+    mgmt: 10.39.0.110
+    rid: 192.168.0.1
+    rid6: fec0:0:0:1111::1
+    sid: 401
+    sid6: 601
+    switches: [mm-vmx1-0--mm-vmx2-0, mm-vmx1-1--mm-vmx3-1]
+  mm-vmx2:
+    iso: 49.0001.0010.0100.1002.00
+    links:
+      ge-0/0/0.0: {cost: 1000, ip: 10.0.0.1, iso: true, mask: 31, mpls: true, remote: mm-vmx1,
+        vlan: 0}
+      ge-0/0/1.0: {cost: 1000, ip: 10.0.0.22, iso: true, mask: 31, mpls: true, remote: mm-vmx3,
+        vlan: 0}
+    mgmt: 10.39.0.111
+    rid: 192.168.0.2
+    rid6: fec0:0:0:1111::2
+    sid: 402
+    sid6: 602
+    switches: [mm-vmx1-0--mm-vmx2-0, mm-vmx2-1--mm-vmx3-0]
+  mm-vmx3:
+    iso: 49.0001.0010.0100.1003.00
+    links:
+      ge-0/0/0.0: {cost: 1000, ip: 10.0.0.23, iso: true, mask: 31, mpls: true, remote: mm-vmx2,
+        vlan: 0}
+      ge-0/0/1.0: {cost: 1000, ip: 10.0.0.3, iso: true, mask: 31, mpls: true, remote: mm-vmx1,
+        vlan: 0}
+    mgmt: 10.39.0.112
+    rid: 192.168.0.3
+    rid6: fec0:0:0:1111::3
+    sid: 403
+    sid6: 603
+    switches: [mm-vmx2-1--mm-vmx3-0, mm-vmx1-1--mm-vmx3-1]
