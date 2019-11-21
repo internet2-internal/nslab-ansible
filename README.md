@@ -1,7 +1,7 @@
-Suggest you use Python2 and virtualenv
+Suggest you use Python3 and virtualenv
 ```
-virtualenv .
-source bin/activate
+python3 -m venv venv
+source venv/bin/activate
 ```
 
 Update pip and install requirements
