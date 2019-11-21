@@ -28,6 +28,12 @@ nodes:
 {%  if node.iso is defined %}
     iso: {{ node.iso }}
 {%  endif %}
+{%  if node.ldp is defined %}
+    ldp: {{ node.ldp }}
+{%  endif %}
+{%  if node.l3vpn is defined %}
+    l3vpn: {{ node.l3vpn }}
+{%  endif %}
 {%  if node.lags is defined %}
     lags:
 {%    for lag in lags %}

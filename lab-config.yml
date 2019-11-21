@@ -34,7 +34,7 @@
       delegate_to: localhost
       run_once: true
     - name: Generate Configuration
-      template: src="{{ansible_network_os}}.j2" dest="{{ config_dir }}/{{inventory_hostname}}-config.txt"
+      template: src="{{ template | default(ansible_network_os) }}.j2" dest="{{ config_dir }}/{{inventory_hostname}}-config.txt"
       delegate_to: localhost
 
 

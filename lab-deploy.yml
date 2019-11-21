@@ -59,7 +59,7 @@
       validate_certs: False
       switch_name: "{{ item }}"
       portgroup_name: "{{ item }}"
-      network_policy:
+      security:
         promiscuous_mode: True
         forged_transmits: True
         mac_changes: True

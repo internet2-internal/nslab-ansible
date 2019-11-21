@@ -1,0 +1,105 @@
+[srlab]
+srlab-vmx1 ansible_host=10.39.0.101
+srlab-vmx2 ansible_host=10.39.0.102
+srlab-vmx3 ansible_host=10.39.0.103
+srlab-vmx4 ansible_host=10.39.0.104
+srlab-vmx5 ansible_host=10.39.0.105
+srlab-vmx6 ansible_host=10.39.0.106
+srlab-vmx7 ansible_host=10.39.0.107
+srlab-vmx8 ansible_host=10.39.0.108
+srlab-vmx9 ansible_host=10.39.0.109
+
+[ksr]
+ksr-vmx1 ansible_host=10.39.0.201
+ksr-vmx2 ansible_host=10.39.0.202
+ksr-vmx3 ansible_host=10.39.0.203
+ksr-vmx4 ansible_host=10.39.0.204
+ksr-vmx5 ansible_host=10.39.0.205
+ksr-vmx6 ansible_host=10.39.0.206
+ksr-vmx7 ansible_host=10.39.0.207
+ksr-vmx8 ansible_host=10.39.0.208
+ksr-vmx9 ansible_host=10.39.0.209
+
+[vmxlab]
+vmx1 ansible_host=10.39.8.10
+vmx2 ansible_host=10.39.8.11
+vmx3 ansible_host=10.39.8.12
+vmx4 ansible_host=10.39.8.13
+vmx5 ansible_host=10.39.8.14
+vmx6 ansible_host=10.39.8.15
+
+[mm]
+mm-vmx1 ansible_host=10.39.0.110
+mm-vmx2 ansible_host=10.39.0.111
+mm-vmx3 ansible_host=10.39.0.112
+
+[tx_i2_vmx]
+tx-i2-1 ansible_host=10.39.0.154
+tx-i2-2 ansible_host=10.39.0.155
+
+[tx_conn_vmx]
+tx-connB-1 ansible_host=10.39.0.156
+tx-connB-2 ansible_host=10.39.0.157
+
+[tx_proto]
+proto-pe1 ansible_host=10.39.0.161
+proto-pe2 ansible_host=10.39.0.162
+proto-pe3 ansible_host=10.39.0.163
+proto-pe4 ansible_host=10.39.0.164
+proto-p5 ansible_host=10.39.0.165
+proto-ce1 ansible_host=10.39.0.166
+proto-ce2 ansible_host=10.39.0.167
+proto-ce3 ansible_host=10.39.0.168
+proto-ce4 ansible_host=10.39.0.169
+
+[tx_vmx:children]
+tx_i2_vmx
+tx_conn_vmx
+
+[tx:children]
+tx_vmx
+
+[vmx:children]
+srlab
+ksr
+vmxlab
+mm
+tx_vmx
+tx_proto
+
+[mx5]
+mx5-1 ansible_host=10.39.8.1
+mx5-2 ansible_host=10.39.8.2
+mx5-3 ansible_host=10.39.8.3
+mx5-4 ansible_host=10.39.8.4
+mx5-5 ansible_host=10.39.8.5
+mx5-6 ansible_host=10.39.8.6
+
+[mx240]
+mx240-1 ansible_host=10.39.8.7
+mx240-2 ansible_host=10.39.8.8
+mx240-3 ansible_host=10.39.8.9
+
+[mx:children]
+mx5
+mx240
+
+[junos:children]
+vmx
+mx
+
+[veos]
+ansible-veos1 ansible_host=10.39.0.41
+ansible-veos2 ansible_host=10.39.0.42
+ansible-veos3 ansible_host=10.39.0.43
+ansible-veos4 ansible_host=10.39.0.44
+ansible-veos5 ansible_host=10.39.0.55
+ansible-veos6 ansible_host=10.39.0.56
+ansible-veos55 ansible_host=10.39.0.155
+ansible-veos66 ansible_host=10.39.0.156
+
+[eos:children]
+veos
+
+[dhcp]
+dhcpd ansible_host=10.39.0.255
