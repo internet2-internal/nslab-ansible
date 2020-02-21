@@ -15,21 +15,27 @@ nodes:
     mgmt: 10.39.0.100
     rid:  10.10.10.10
     rid6:  fec0:0:0:1111::0
-    sid: 400
-    sid6: 600
     iso: 49.0001.0010.0100.1000.00
+    rsvp: True
+    asn: 64496
     switches:
        - epe-vmx0-0--epe-vmx1-0
     links:
       ge-0/0/0.0: { ip: 10.0.1.1, remote: epe-vmx1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 2.2.2.2
+         af:
+            - inet
 
   epe-vmx1:
     mgmt: 10.39.0.101
     rid:  1.1.1.1
     rid6:  fec0:0:0:1111::1
-    sid: 401
-    sid6: 601
     iso: 49.0001.0010.0100.1001.00
+    rsvp: True
+    asn: 64496
     switches:
        - epe-vmx0-0--epe-vmx1-0
        - epe-vmx1-1--epe-vmx2-0
@@ -40,26 +46,42 @@ nodes:
       ge-0/0/1.0: { ip: 10.0.12.1, remote: epe-vmx2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
       ge-0/0/2.0: { ip: 10.0.13.1, remote: epe-vmx3, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
       ge-0/0/3.0: { ip: 10.0.14.1, remote: epe-vmx4, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 2.2.2.2
+         af:
+            - inet
 
   epe-vmx2:
     mgmt: 10.39.0.102
     rid:  2.2.2.2
     rid6:  fec0:0:0:1111::2
-    sid: 402
-    sid6: 602
     iso: 49.0001.0010.0100.1002.00
+    rsvp: True
+    asn: 64496
     switches:
        - epe-vmx1-1--epe-vmx2-0
     links:
       ge-0/0/0.0: { ip: 10.0.12.2, remote: epe-vmx1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         rr: true
+         peers:
+            - 10.10.10.10
+            - 1.1.1.1
+            - 3.3.3.3
+            - 4.4.4.4
+         af:
+            - inet
 
   epe-vmx3:
     mgmt: 10.39.0.103
     rid:  3.3.3.3
     rid6:  fec0:0:0:1111::3
-    sid: 403
-    sid6: 603
     iso: 49.0001.0010.0100.1003.00
+    rsvp: True
+    asn: 64496
     switches:
        - epe-vmx1-2--epe-vmx3-0
        - epe-vmx3-1--epe-vmx5-0
@@ -68,28 +90,38 @@ nodes:
       ge-0/0/0.0: { ip: 10.0.13.3, remote: epe-vmx1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
       ge-0/0/1.0: { ip: 10.1.35.3, remote: epe-vmx5, mask: 24, cost: 1000, vlan: 0}
       ge-0/0/2.0: { ip: 10.2.35.3, remote: epe-vmx5, mask: 24, cost: 1000, vlan: 0}
+    bgp:
+       ibgp:
+         peers:
+            - 2.2.2.2
+         af:
+            - inet
 
   epe-vmx4:
     mgmt: 10.39.0.104
     rid:  4.4.4.4
     rid6:  fec0:0:0:1111::4
-    sid: 404
-    sid6: 604
     iso: 49.0001.0010.0100.1004.00
+    rsvp: True
+    asn: 64496
     switches:
        - epe-vmx1-3--epe-vmx4-0
        - epe-vmx4-1--epe-vmx7-0
     links:
       ge-0/0/0.0: { ip: 10.0.14.4, remote: epe-vmx1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
       ge-0/0/1.0: { ip: 10.0.47.4, remote: epe-vmx7, mask: 24, cost: 1000, vlan: 0}
+    bgp:
+       ibgp:
+         peers:
+            - 2.2.2.2
+         af:
+            - inet
 
   epe-vmx5:
     mgmt: 10.39.0.105
     rid:  5.5.5.5
     rid6:  fec0:0:0:1111::5
-    sid: 405
-    sid6: 605
-    iso: 49.0001.0010.0100.1005.00
+    asn: 64497
     switches:
        - epe-vmx3-1--epe-vmx5-0
        - epe-vmx3-2--epe-vmx5-1
@@ -103,9 +135,7 @@ nodes:
     mgmt: 10.39.0.106
     rid:  6.6.6.6
     rid6:  fec0:0:0:1111::6
-    sid: 406
-    sid6: 606
-    iso: 49.0001.0010.0100.1006.00
+    asn: 64498
     switches:
        - epe-vmx5-2--epe-vmx6-0
     links:
@@ -115,9 +145,7 @@ nodes:
     mgmt: 10.39.0.107
     rid:  7.7.7.7
     rid6:  fec0:0:0:1111::7
-    sid: 407
-    sid6: 607
-    iso: 49.0001.0010.0100.1007.00
+    asn: 64497
     switches:
        - epe-vmx4-1--epe-vmx7-0
        - epe-vmx7-1--epe-vmx8-0
@@ -129,9 +157,7 @@ nodes:
     mgmt: 10.39.0.108
     rid:  8.8.8.8
     rid6:  fec0:0:0:1111::8
-    sid: 408
-    sid6: 608
-    iso: 49.0001.0010.0100.1008.00
+    asn: 64499
     switches:
        - epe-vmx7-1--epe-vmx8-0
     links:

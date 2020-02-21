@@ -125,14 +125,18 @@ routing-options {
     }
 }
 protocols {
-    isis {
-        source-packet-routing {
-        srgb start-label 16000 index-range 8000;
-            node-segment {
-                ipv4-index 403;
-                ipv6-index 603;
+    bgp {
+        group Core {
+            type internal;
+            export __Ansible_Core_export;
+            local-address 3.3.3.3;
+            family inet {               
+                unicast;
             }
+            neighbor 2.2.2.2;
         }
+    }
+    isis {
         level 1 disable;
         level 2 wide-metrics-only;
         interface ge-0/0/0.0 {
@@ -143,12 +147,15 @@ protocols {
             passive;
         }
     }
+    rsvp {
+        interface ge-0/0/0.0;
+    }
     mpls {
         interface ge-0/0/0.0;
-        interface ge-0/0/1.0;
-        interface ge-0/0/2.0;
     }
     lldp {
+        port-id-subtype interface-name;
+        neighbour-port-info-display port-id;
         interface ge-0/0/0;
         interface ge-0/0/1;
         interface ge-0/0/2;
@@ -158,6 +165,18 @@ policy-options {
     policy-statement LOAD-BALANCE {
         then {
             load-balance per-packet;
+        }
+    }
+    policy-statement __Ansible_Core_export {
+        term ebgp {
+            from {
+                protocol bgp;
+                external;
+            }
+            then {
+                next-hop self;
+                accept;
+            }
         }
     }
 }

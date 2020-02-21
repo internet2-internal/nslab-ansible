@@ -81,16 +81,13 @@ interfaces {
                 address fec0:0:0:1111::8/128;
             }
             
-            family iso {
-                address 49.0001.0010.0100.1008.00;
-            }
             
         }
     }
 }
 routing-options {
     router-id 8.8.8.8;
-    autonomous-system 64496;
+    autonomous-system 64499;
     forwarding-table {
         export LOAD-BALANCE;
     }
@@ -103,24 +100,11 @@ routing-options {
     }
 }
 protocols {
-    isis {
-        source-packet-routing {
-        srgb start-label 16000 index-range 8000;
-            node-segment {
-                ipv4-index 408;
-                ipv6-index 608;
-            }
-        }
-        level 1 disable;
-        level 2 wide-metrics-only;
-        interface lo0.0 {
-            passive;
-        }
-    }
     mpls {
-        interface ge-0/0/0.0;
     }
     lldp {
+        port-id-subtype interface-name;
+        neighbour-port-info-display port-id;
         interface ge-0/0/0;
     }
 }

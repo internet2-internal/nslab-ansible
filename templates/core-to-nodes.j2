@@ -29,11 +29,19 @@ nodes:
 {%  if node.iso is defined %}
     iso: {{ node.iso }}
 {%  endif %}
+{%  if node.rsvp is defined %}
+    rsvp: {{ node.rsvp }}
+{%  endif %}
 {%  if node.ldp is defined %}
     ldp: {{ node.ldp }}
 {%  endif %}
 {%  if node.l3vpn is defined %}
     l3vpn: {{ node.l3vpn }}
+{%  endif %}
+{%  if node.asn is defined %}
+    asn: {{ node.asn }}
+{%  else %}
+    asn: {{ common.bgp_asn }}
 {%  endif %}
 {%  if node.lags is defined %}
     lags:
@@ -74,7 +82,7 @@ nodes:
       {{ core_link(link.right_port,link.right_ip,link.mask|default(''),link.cost|default(''),link.vlan|default('0'),link.left,link.mpls|default(''),link.iso|default('')) }}
 {%     endif %}
 {%   endfor %}
-{%  if bgp is defined %}
+{%  if (bgp is defined) and (node.rid in bgp.rr or node.rid in bgp.clients) %}
     bgp:
        ibgp:
 {%       if node.rid in bgp.rr  %}

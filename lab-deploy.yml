@@ -107,14 +107,18 @@
     delegate_to: localhost
 
 - name: Sort node switches
-  hosts: localhost
+  hosts: "{{ variable_hosts }}"
   tags: sort_switches
   gather_facts: no
+  vars_files: 
+    - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
   - name: Sort node switches
     command: "{{ ansible_python_interpreter }} {{ playbook_dir }}/files/switch_sort.py {{ playbook_dir }}/{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
     args:
       chdir: "{{ playbook_dir }}"
+    delegate_to: localhost
+    run_once: True
 
 - name: Generate update network task
   hosts: "{{ variable_hosts }}"

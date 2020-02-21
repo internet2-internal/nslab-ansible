@@ -105,14 +105,21 @@ routing-options {
     }
 }
 protocols {
-    isis {
-        source-packet-routing {
-        srgb start-label 16000 index-range 8000;
-            node-segment {
-                ipv4-index 402;
-                ipv6-index 602;
+    bgp {
+        group Core {
+            type internal;
+            local-address 2.2.2.2;
+            cluster 2.2.2.2;
+            family inet {               
+                unicast;
             }
+            neighbor 10.10.10.10;
+            neighbor 1.1.1.1;
+            neighbor 3.3.3.3;
+            neighbor 4.4.4.4;
         }
+    }
+    isis {
         level 1 disable;
         level 2 wide-metrics-only;
         interface ge-0/0/0.0 {
@@ -123,10 +130,15 @@ protocols {
             passive;
         }
     }
+    rsvp {
+        interface ge-0/0/0.0;
+    }
     mpls {
         interface ge-0/0/0.0;
     }
     lldp {
+        port-id-subtype interface-name;
+        neighbour-port-info-display port-id;
         interface ge-0/0/0;
     }
 }

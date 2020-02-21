@@ -154,13 +154,13 @@ interfaces {
     #}
 routing-options {
     router-id {{ node.rid }};
-    autonomous-system {{ common.bgp_asn }};
+    autonomous-system {{ node.asn }};
     forwarding-table {
         export LOAD-BALANCE;
     }
     static {
         route 0.0.0.0/0 {
-            next-hop 10.39.0.1;
+            next-hop {{ common.gateway }};
             no-readvertise;
             preference 255;
         }
@@ -242,6 +242,7 @@ protocols {
 #}
 {% if node.iso is defined %}
     isis {
+{%      if node.sid is defined %}
         source-packet-routing {
         srgb start-label 16000 index-range 8000;
             node-segment {
@@ -251,6 +252,7 @@ protocols {
 {%              endif %}
             }
         }
+{%      endif %}
         level 1 disable;
         level 2 wide-metrics-only;
 {%      for intf, intf_attr in node.links.items()|sort %}
@@ -289,7 +291,9 @@ protocols {
 {% if node.rsvp is defined %}
     rsvp {
 {%      for intf, intf_attr in node.links.items()|sort %}
+{%      if intf_attr.mpls is defined %}
         interface {{intf}};
+{%      endif %}
 {%      endfor %}
     }
 {% endif %}
@@ -300,10 +304,14 @@ protocols {
 #}
     mpls {
 {%      for intf, intf_attr in node.links.items()|sort %}
+{%      if intf_attr.mpls is defined %}
         interface {{intf}};
+{%      endif %}
 {%      endfor %}
     }
     lldp {
+        port-id-subtype interface-name;
+        neighbour-port-info-display port-id;
 {%      for intf, intf_attr in node.links.items()|sort %}
         interface {{intf.split('.')[0]}};
 {%      endfor %}
