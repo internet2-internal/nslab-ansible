@@ -5,4 +5,6 @@ tasks_dir: files/srtut-tasks
 dryrun: True
 ova_ver: 19.2R1.8
 template: junosphere
+esxi_hostname: nsvmware0.mgmt.internet2.edu
+esxi_datastore: host 1 - datastore 2
 

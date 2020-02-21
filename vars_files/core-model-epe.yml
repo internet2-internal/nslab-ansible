@@ -1,0 +1,120 @@
+---
+
+common:
+  bgp_asn: 64496
+  gateway: 10.39.0.1
+
+nodes:
+  - name: epe-vmx0
+    mgmt: 10.39.0.100
+    rid: 10.10.10.10
+    rid6: fec0:0:0:1111::0
+    sid: 400
+    sid6: 600
+    iso: 49.0001.0010.0100.1000.00
+
+  - name: epe-vmx1
+    mgmt: 10.39.0.101
+    rid: 1.1.1.1
+    rid6: fec0:0:0:1111::1
+    sid: 401
+    sid6: 601
+    iso: 49.0001.0010.0100.1001.00
+
+  - name: epe-vmx2
+    mgmt: 10.39.0.102
+    rid: 2.2.2.2
+    rid6: fec0:0:0:1111::2
+    sid: 402
+    sid6: 602
+    iso: 49.0001.0010.0100.1002.00
+
+  - name: epe-vmx3
+    mgmt: 10.39.0.103
+    rid: 3.3.3.3
+    rid6: fec0:0:0:1111::3
+    sid: 403
+    sid6: 603
+    iso: 49.0001.0010.0100.1003.00
+
+  - name: epe-vmx4
+    mgmt: 10.39.0.104
+    rid: 4.4.4.4
+    rid6: fec0:0:0:1111::4
+    sid: 404
+    sid6: 604
+    iso: 49.0001.0010.0100.1004.00
+
+  - name: epe-vmx5
+    mgmt: 10.39.0.105
+    rid: 5.5.5.5
+    rid6: fec0:0:0:1111::5
+    sid: 405
+    sid6: 605
+    iso: 49.0001.0010.0100.1005.00
+
+  - name: epe-vmx6
+    mgmt: 10.39.0.106
+    rid: 6.6.6.6
+    rid6: fec0:0:0:1111::6
+    sid: 406
+    sid6: 606
+    iso: 49.0001.0010.0100.1006.00
+
+  - name: epe-vmx7
+    mgmt: 10.39.0.107
+    rid: 7.7.7.7
+    rid6: fec0:0:0:1111::7
+    sid: 407
+    sid6: 607
+    iso: 49.0001.0010.0100.1007.00
+
+  - name: epe-vmx8
+    mgmt: 10.39.0.108
+    rid: 8.8.8.8
+    rid6: fec0:0:0:1111::8
+    sid: 408
+    sid6: 608
+    iso: 49.0001.0010.0100.1008.00
+
+
+links:
+  - {left: epe-vmx0, left_port: ge-0/0/0, left_ip: 10.0.1.1,
+      right: epe-vmx1, right_port: ge-0/0/0, right_ip: 10.0.1.2, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+  - {left: epe-vmx1, left_port: ge-0/0/1, left_ip: 10.0.12.1,
+      right: epe-vmx2, right_port: ge-0/0/0, right_ip: 10.0.12.2, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+  - {left: epe-vmx1, left_port: ge-0/0/2, left_ip: 10.0.13.1,
+      right: epe-vmx3, right_port: ge-0/0/0, right_ip: 10.0.13.3, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+  - {left: epe-vmx1, left_port: ge-0/0/3, left_ip: 10.0.14.1,
+      right: epe-vmx4, right_port: ge-0/0/0, right_ip: 10.0.14.4, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+  - {left: epe-vmx3, left_port: ge-0/0/1, left_ip: 10.1.35.3,
+      right: epe-vmx5, right_port: ge-0/0/0, right_ip: 10.1.35.5, 
+      mask: 24, cost: 1000, mpls: False, iso: False }  
+  - {left: epe-vmx3, left_port: ge-0/0/2, left_ip: 10.2.35.3,
+      right: epe-vmx5, right_port: ge-0/0/1, right_ip: 10.2.35.5, 
+      mask: 24, cost: 1000, mpls: False, iso: False }  
+  - {left: epe-vmx4, left_port: ge-0/0/1, left_ip: 10.0.47.4,
+      right: epe-vmx7, right_port: ge-0/0/0, right_ip: 10.0.47.7, 
+      mask: 24, cost: 1000, mpls: False, iso: False }      
+  - {left: epe-vmx5, left_port: ge-0/0/2, left_ip: 10.0.56.5,
+      right: epe-vmx6, right_port: ge-0/0/0, right_ip: 10.0.56.6, 
+      mask: 24, cost: 1000, mpls: False, iso: False }
+  - {left: epe-vmx7, left_port: ge-0/0/1, left_ip: 10.0.78.7,
+      right: epe-vmx8, right_port: ge-0/0/0, right_ip: 10.0.78.8, 
+      mask: 24, cost: 1000, mpls: False, iso: False }
+
+
+# bgp:
+#   rr: [192.168.0.4, 192.168.0.7]
+#   clients: [192.168.0.1, 192.168.0.2, 192.168.0.8, 192.168.0.9]
+#   af:
+#     - inet
+#     - inet6
+#     - inet-vpn
+
+#isis:
+#  network: p2p

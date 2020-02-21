@@ -283,15 +283,17 @@ protocols {
 #}
 {% if node.iso is defined %}
     isis {
-        {# source-packet-routing {
-            srgb start-label 16000 index-range 8000;
+{%      if sr_enabled is defined %}
+        source-packet-routing {
+            srgb start-label 1000 index-range 9000;
             node-segment {
                 ipv4-index {{ node.sid }};
 {%              if node.sid6 is defined %}
                 ipv6-index {{ node.sid6 }};
 {%              endif %}
             }
-        } #}
+        }
+{%      endif %}
         level 1 disable;
         level 2 wide-metrics-only;
 {%      for intf, intf_attr in node.links.items()|sort %}

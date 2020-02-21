@@ -6,8 +6,12 @@
   vars_files:
   - "vars_files/{{model|default('core-model.yml')}}"
   tasks:
+  - name: create the directory for the configuration
+    file: path="{{ topo_dir }}"  state=directory
+    delegate_to: localhost
+    run_once: true
   - name: Create per-node data model from fabric data model
-    template: src=core-to-nodes.j2 dest="files/{{ variable_hosts }}_nodes.yml"
+    template: src=core-to-nodes.j2 dest="{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
     delegate_to: localhost
     run_once: True
 
@@ -17,7 +21,7 @@
   hosts: "{{ variable_hosts }}"
   tags: [ template ]
   vars_files:
-  - "files/{{ variable_hosts }}_nodes.yml"
+  - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
 #    - name: Gather facts (eos)
 #      eos_facts:
@@ -43,7 +47,7 @@
   hosts: "{{ variable_hosts }}"
   tags: [ deploy ]
   vars_files:
-  - "files/{{ variable_hosts }}_nodes.yml"
+  - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
     - name: Load config (junos)
       junos_config:

@@ -5,7 +5,7 @@
   gather_facts: no
   vars_files: 
     - group_vars/vmware
-    - "files/{{ variable_hosts }}_nodes.yml"
+    - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
   - name: delete vcp and vfpc
     vmware_guest:
@@ -30,7 +30,7 @@
   gather_facts: no
   vars_files: 
     - group_vars/vmware
-    - "files/{{ variable_hosts }}_nodes.yml"
+    - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
   - name: Delete the vswitch
     vmware_vswitch:
@@ -50,7 +50,7 @@
   gather_facts: no
   vars_files: 
     - group_vars/vmware
-    - "files/{{ variable_hosts }}_nodes.yml"
+    - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
   - name: Delete the vswitch
     vmware_vswitch:

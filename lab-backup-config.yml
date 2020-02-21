@@ -2,21 +2,42 @@
 - name: backup device config
   gather_facts: no
   hosts: "{{ variable_hosts }}"
+  roles:
+    - juniper.junos
   tags: [ backup ]
-  vars_files:
-  - "files/{{ variable_hosts }}_nodes.yml"
+  # vars_files:
+  # - "files/{{ variable_hosts }}_nodes.yml"
   tasks:
-    - name: Backup config (junos)
-      junos_config:
-        backup: yes
-        backup_options:
-          dir_path: "{{ config_dir }}/backup"
-      when: ansible_network_os == 'junos'
+    - name: Get timestamp from the system
+      shell: "date +%Y-%m-%d@%H:%M:%S"
+      register: tstamp
+      run_once: true
+
+    - name: Set tstamp variable
+      set_fact:
+        tstamp: "{{ tstamp.stdout }}"
+      run_once: true
+
+    - name: create the directory for the backup
+      file: path="{{ topo_dir }}/backup/{{ tstamp }}"  state=directory
+      delegate_to: localhost
+      run_once: true
+
+    - name: "Save configuration to file"
+      juniper_junos_config:
+        retrieve: "committed"
+        dest_dir: "{{ topo_dir }}/backup/{{ tstamp }}"
+    # - name: Backup config (junos)
+    #   junos_config:
+    #     backup: yes
+    #     backup_options:
+    #       dir_path: "{{ topo_dir }}/backup"
+    #   when: ansible_network_os == 'junos'
 
     - name: Backup config (eos)
       eos_config:
         backup: yes
         backup_options:
-          dir_path: "{{ config_dir }}/backup"
+          dir_path: "{{ topo_dir }}/backup"
       when: ansible_network_os == 'eos'
 

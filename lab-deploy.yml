@@ -37,7 +37,7 @@
   gather_facts: no
   vars_files: 
     - group_vars/vmware
-    - "files/{{ variable_hosts }}_nodes.yml"
+    - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
   - name: Create the vswitch
     vmware_vswitch:
@@ -81,7 +81,7 @@
       validate_certs: False
       allow_duplicates: no
       name: "{{ inventory_hostname }}-vcp"
-      datastore: "host 2 - datastore 2"
+      datastore: "{{ esxi_datastore }}"
       ova: "files/ova/vcp_{{ ova_ver }}.ova"
       disk_provisioning: thin
       power_on: no
@@ -97,7 +97,7 @@
       validate_certs: False
       allow_duplicates: no
       name: "{{ inventory_hostname }}-vfpc"
-      datastore: "host 2 - datastore 2"
+      datastore: "{{ esxi_datastore }}"
       ova: "files/ova/vfpc_{{ ova_ver }}.ova"
       disk_provisioning: thin
       power_on: no
@@ -112,7 +112,7 @@
   gather_facts: no
   tasks:
   - name: Sort node switches
-    command: "{{ ansible_python_interpreter }} {{ playbook_dir }}/files/switch_sort.py {{ playbook_dir }}/files/{{ variable_hosts }}_nodes.yml"
+    command: "{{ ansible_python_interpreter }} {{ playbook_dir }}/files/switch_sort.py {{ playbook_dir }}/{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
     args:
       chdir: "{{ playbook_dir }}"
 
@@ -121,7 +121,7 @@
   tags: generate_tasks
   gather_facts: no
   vars_files: 
-    - "files/{{ variable_hosts }}_nodes.yml"
+    - "{{ topo_dir }}/{{ variable_hosts }}_nodes.yml"
   tasks:
   - name: Create tasks dir
     file: path="{{ tasks_dir }}" state=directory

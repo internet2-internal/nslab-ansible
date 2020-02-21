@@ -167,7 +167,14 @@ protocols {
         }
     }
     isis {
-                level 1 disable;
+        source-packet-routing {
+            srgb start-label 1000 index-range 9000;
+            node-segment {
+                ipv4-index 410;
+                ipv6-index 610;
+            }
+        }
+        level 1 disable;
         level 2 wide-metrics-only;
         interface ge-0/0/0.0 {
             point-to-point;

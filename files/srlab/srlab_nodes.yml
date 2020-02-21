@@ -1,0 +1,239 @@
+#
+# Nodes in the network
+#
+
+
+---
+
+common:
+    bgp_asn: 65000
+    gateway: 10.39.0.1
+
+nodes:
+
+  srlab-vmx1:
+    mgmt: 10.39.0.101
+    rid:  192.168.0.1
+    rid6:  fec0:0:0:1111::1
+    sid: 401
+    sid6: 601
+    iso: 49.0001.0010.0100.1001.00
+    switches:
+       - srlab-vmx1-0--srlab-vmx2-0
+       - srlab-vmx1-1--srlab-vmx4-1
+       - srlab-vmx1-2--srlab-vmx3-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.0.0, remote: srlab-vmx2, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.2, remote: srlab-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.22, remote: srlab-vmx3, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx2:
+    mgmt: 10.39.0.102
+    rid:  192.168.0.2
+    rid6:  fec0:0:0:1111::2
+    sid: 402
+    sid6: 602
+    iso: 49.0001.0010.0100.1002.00
+    switches:
+       - srlab-vmx1-0--srlab-vmx2-0
+       - srlab-vmx2-1--srlab-vmx5-1
+    links:
+      ge-0/0/0.0: { ip: 10.0.0.1, remote: srlab-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.4, remote: srlab-vmx5, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx3:
+    mgmt: 10.39.0.103
+    rid:  192.168.0.3
+    rid6:  fec0:0:0:1111::3
+    sid: 403
+    sid6: 603
+    iso: 49.0001.0010.0100.1003.00
+    switches:
+       - srlab-vmx1-2--srlab-vmx3-0
+       - srlab-vmx3-1--srlab-vmx6-4
+    links:
+      ge-0/0/0.0: { ip: 10.0.0.23, remote: srlab-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.24, remote: srlab-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx4:
+    mgmt: 10.39.0.104
+    rid:  192.168.0.4
+    rid6:  fec0:0:0:1111::4
+    sid: 404
+    sid6: 604
+    iso: 49.0001.0010.0100.1004.00
+    switches:
+       - srlab-vmx1-1--srlab-vmx4-1
+       - srlab-vmx4-0--srlab-vmx5-0
+       - srlab-vmx4-2--srlab-vmx6-2
+       - srlab-vmx4-3--srlab-vmx6-3
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.3, remote: srlab-vmx1, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.6, remote: srlab-vmx5, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.8, remote: srlab-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/3.0: { ip: 10.0.0.10, remote: srlab-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         rr: true
+         peers:
+            - 192.168.0.1
+            - 192.168.0.2
+            - 192.168.0.8
+            - 192.168.0.9
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx5:
+    mgmt: 10.39.0.105
+    rid:  192.168.0.5
+    rid6:  fec0:0:0:1111::5
+    sid: 405
+    sid6: 605
+    iso: 49.0001.0010.0100.1005.00
+    switches:
+       - srlab-vmx2-1--srlab-vmx5-1
+       - srlab-vmx4-0--srlab-vmx5-0
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.5, remote: srlab-vmx2, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.7, remote: srlab-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ae0.0: { ip: 10.0.0.12, remote: srlab-vmx7, mask: 31, cost: 500, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx6:
+    mgmt: 10.39.0.106
+    rid:  192.168.0.6
+    rid6:  fec0:0:0:1111::6
+    sid: 406
+    sid6: 606
+    iso: 49.0001.0010.0100.1006.00
+    switches:
+       - srlab-vmx3-1--srlab-vmx6-4
+       - srlab-vmx4-2--srlab-vmx6-2
+       - srlab-vmx4-3--srlab-vmx6-3
+       - srlab-vmx6-0--srlab-vmx7-0
+       - srlab-vmx6-1--srlab-vmx8-1
+    links:
+      ge-0/0/4.0: { ip: 10.0.0.25, remote: srlab-vmx3, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.0.9, remote: srlab-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/3.0: { ip: 10.0.0.11, remote: srlab-vmx4, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.14, remote: srlab-vmx7, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.16, remote: srlab-vmx8, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx7:
+    mgmt: 10.39.0.107
+    rid:  192.168.0.7
+    rid6:  fec0:0:0:1111::7
+    sid: 407
+    sid6: 607
+    iso: 49.0001.0010.0100.1007.00
+    switches:
+       - srlab-vmx6-0--srlab-vmx7-0
+       - srlab-vmx7-1--srlab-vmx9-1
+    links:
+      ae0.0: { ip: 10.0.0.13, remote: srlab-vmx5, mask: 31, cost: 500, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.15, remote: srlab-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.0.18, remote: srlab-vmx9, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         rr: true
+         peers:
+            - 192.168.0.1
+            - 192.168.0.2
+            - 192.168.0.8
+            - 192.168.0.9
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx8:
+    mgmt: 10.39.0.108
+    rid:  192.168.0.8
+    rid6:  fec0:0:0:1111::8
+    sid: 408
+    sid6: 608
+    iso: 49.0001.0010.0100.1008.00
+    switches:
+       - srlab-vmx6-1--srlab-vmx8-1
+       - srlab-vmx8-0--srlab-vmx9-0
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.17, remote: srlab-vmx6, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.20, remote: srlab-vmx9, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet6
+            - inet-vpn
+
+  srlab-vmx9:
+    mgmt: 10.39.0.109
+    rid:  192.168.0.9
+    rid6:  fec0:0:0:1111::9
+    sid: 409
+    sid6: 609
+    iso: 49.0001.0010.0100.1009.00
+    switches:
+       - srlab-vmx7-1--srlab-vmx9-1
+       - srlab-vmx8-0--srlab-vmx9-0
+    links:
+      ge-0/0/1.0: { ip: 10.0.0.19, remote: srlab-vmx7, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/0.0: { ip: 10.0.0.21, remote: srlab-vmx8, mask: 31, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 192.168.0.4
+            - 192.168.0.7
+         af:
+            - inet
+            - inet6
+            - inet-vpn

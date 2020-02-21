@@ -1,7 +1,8 @@
 ---
 #ansible_connection: local
 model: core-model-prototype.yml
-config_dir: files/tx-proto-config
-tasks_dir: files/tx-proto-tasks
+topo_dir: files/tx-proto
+config_dir: "{{ topo_dir }}/config"
+tasks_dir: "{{ topo_dir }}/tasks"
 dryrun: True
 ova_ver: 19.2R1.8

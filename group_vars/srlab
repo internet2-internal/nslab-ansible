@@ -1,6 +1,7 @@
 ---
 ansible_connection: local
-model: core-model-sr.yml
-config_dir: files/srlab-config
-tasks_dir: files/srlab-tasks
+model: core-model-srlab.yml
+topo_dir: files/srlab
+config_dir: "{{ topo_dir }}/config"
+tasks_dir: "{{ topo_dir }}/tasks"
 dryrun: True
