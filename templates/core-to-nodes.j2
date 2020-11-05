@@ -11,7 +11,7 @@
 
 common:
     bgp_asn: {{ common.bgp_asn }}
-    gateway: {{ common.gateway }}
+    gateway: {{ common.gateway|default("10.39.0.1") }}
 
 nodes:
 {% for node in nodes %}

@@ -1,0 +1,133 @@
+#
+# Nodes in the network
+#
+
+
+---
+
+common:
+    bgp_asn: 65000
+    gateway: 10.39.0.1
+
+nodes:
+
+  rsvp-vmx1:
+    mgmt: 10.39.0.201
+    rid:  1.1.1.1
+    rid6:  fec0:0:0:1111::1
+    iso: 49.0001.0010.0100.1001.00
+    rsvp: True
+    asn: 65000
+    switches:
+       - rsvp-vmx1-0--rsvp-vmx2-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.12.1, remote: rsvp-vmx2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 3.3.3.3
+         af:
+            - inet
+            - inet-vpn
+
+  rsvp-vmx2:
+    mgmt: 10.39.0.202
+    rid:  2.2.2.2
+    rid6:  fec0:0:0:1111::2
+    iso: 49.0001.0010.0100.1002.00
+    rsvp: True
+    asn: 65000
+    switches:
+       - rsvp-vmx1-0--rsvp-vmx2-0
+       - rsvp-vmx2-1--rsvp-vmx3-0
+       - rsvp-vmx2-2--rsvp-vmx4-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.12.2, remote: rsvp-vmx1, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.23.2, remote: rsvp-vmx3, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.24.2, remote: rsvp-vmx4, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  rsvp-vmx3:
+    mgmt: 10.39.0.203
+    rid:  3.3.3.3
+    rid6:  fec0:0:0:1111::3
+    iso: 49.0001.0010.0100.1003.00
+    rsvp: True
+    asn: 65000
+    switches:
+       - rsvp-vmx2-1--rsvp-vmx3-0
+       - rsvp-vmx3-1--rsvp-vmx6-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.23.3, remote: rsvp-vmx2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.36.3, remote: rsvp-vmx6, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         rr: true
+         peers:
+            - 1.1.1.1
+            - 7.7.7.7
+         af:
+            - inet
+            - inet-vpn
+
+  rsvp-vmx4:
+    mgmt: 10.39.0.204
+    rid:  4.4.4.4
+    rid6:  fec0:0:0:1111::4
+    iso: 49.0001.0010.0100.1004.00
+    rsvp: True
+    asn: 65000
+    switches:
+       - rsvp-vmx2-2--rsvp-vmx4-0
+       - rsvp-vmx4-1--rsvp-vmx5-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.24.4, remote: rsvp-vmx2, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.45.4, remote: rsvp-vmx5, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  rsvp-vmx5:
+    mgmt: 10.39.0.205
+    rid:  5.5.5.5
+    rid6:  fec0:0:0:1111::5
+    iso: 49.0001.0010.0100.1005.00
+    rsvp: True
+    asn: 65000
+    switches:
+       - rsvp-vmx4-1--rsvp-vmx5-0
+       - rsvp-vmx5-1--rsvp-vmx6-1
+    links:
+      ge-0/0/0.0: { ip: 10.0.45.5, remote: rsvp-vmx4, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.56.5, remote: rsvp-vmx6, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  rsvp-vmx6:
+    mgmt: 10.39.0.206
+    rid:  6.6.6.6
+    rid6:  fec0:0:0:1111::6
+    iso: 49.0001.0010.0100.1006.00
+    rsvp: True
+    asn: 65000
+    switches:
+       - rsvp-vmx3-1--rsvp-vmx6-0
+       - rsvp-vmx5-1--rsvp-vmx6-1
+       - rsvp-vmx6-2--rsvp-vmx7-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.36.6, remote: rsvp-vmx3, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/1.0: { ip: 10.0.56.6, remote: rsvp-vmx5, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+      ge-0/0/2.0: { ip: 10.0.67.6, remote: rsvp-vmx7, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+
+  rsvp-vmx7:
+    mgmt: 10.39.0.207
+    rid:  7.7.7.7
+    rid6:  fec0:0:0:1111::7
+    iso: 49.0001.0010.0100.1007.00
+    rsvp: True
+    asn: 65000
+    switches:
+       - rsvp-vmx6-2--rsvp-vmx7-0
+    links:
+      ge-0/0/0.0: { ip: 10.0.67.7, remote: rsvp-vmx6, mask: 24, cost: 1000, vlan: 0, mpls: True, iso: True}
+    bgp:
+       ibgp:
+         peers:
+            - 3.3.3.3
+         af:
+            - inet
+            - inet-vpn

@@ -1,0 +1,32 @@
+  - name: Update vmx networking
+    vmware_guest:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      name: "rsvp-vmx3-vfpc"
+      folder: /
+      datastore: datastore2
+      networks:
+        - name: NS-DEV-NAT
+        - name: "rsvp-vmx3-br-int"
+        - name: "rsvp-vmx2-1--rsvp-vmx3-0"
+          device_type: vmxnet3
+        - name: "rsvp-vmx3-1--rsvp-vmx6-0"
+          device_type: vmxnet3
+        - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
+        - name: "DUMMY"
+          start_connected: False
+      hardware:
+        num_cpus: 3
+        memory_mb: 8192
+      state: present
+    delegate_to: localhost

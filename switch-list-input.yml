@@ -1,0 +1,11 @@
+switches:
+    - nmao-SEAT--nmao-EQCH
+    - nmao-SEAT--nmao-SANJ
+    - nmao-SANJ--nmao-WILC
+    - nmao-SANJ--nmao-EQCH
+    - nmao-WILC--nmao-DALL3
+    - nmao-EQCH--nmao-DALL3
+    - nmao-EQCH--nmao-NEWY32
+    - nmao-EQCH--nmao-ASHB
+    - nmao-DALL3--nmao-ASBH
+    - nmao-NEWY32--nmao-ASHB

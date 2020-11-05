@@ -1,0 +1,36 @@
+- name: Create internode vswitches
+  hosts: "{{ variable_hosts }}"
+  serial: 1
+  tags: node_switches
+  gather_facts: no
+  vars_files: 
+    - group_vars/vmware
+    - switch-list-input.yml
+  tasks:
+  - name: Create the vswitch
+    vmware_vswitch:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      switch_name: "{{ item }}"
+      mtu: 9000
+    loop: "{{ switches }}"
+    delegate_to: localhost
+  - name: Create the portgroup
+    vmware_portgroup:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      switch_name: "{{ item }}"
+      portgroup_name: "{{ item }}"
+      security:
+        promiscuous_mode: True
+        forged_transmits: True
+        mac_changes: True
+      vlan_id: 4095
+    loop: "{{ switches }}"
+    delegate_to: localhost

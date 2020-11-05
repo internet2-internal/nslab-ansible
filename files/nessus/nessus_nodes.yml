@@ -1,0 +1,24 @@
+common:
+  bgp_asn: 65000
+  gateway: 10.39.0.1
+nodes:
+  nessus-vmx1:
+    asn: 65000
+    iso: 49.0001.0010.0100.1001.00
+    links:
+      ge-0/0/0.0:
+        cost: 1000
+        ip: 10.0.0.0
+        iso: true
+        mask: 31
+        mpls: true
+        remote: nessus-vmx1
+        vlan: 0
+    mgmt: 10.39.0.200
+    rid: 192.168.0.1
+    rid6: fec0:0:0:1111::1
+    sid: 401
+    sid6: 601
+    switches:
+    - nessus-vmx1-0--nessus-vmx1-1
+    - nessus-vmx1-0--nessus-vmx1-1

@@ -1,0 +1,8 @@
+---
+#ansible_connection: local
+model: core-model-rsvp.yml
+topo_dir: files/rsvp
+config_dir: "{{ topo_dir }}/config"
+tasks_dir: "{{ topo_dir }}/tasks"
+dryrun: True
+ova_ver: 19.2R1.8

@@ -1,0 +1,109 @@
+---
+
+common:
+  bgp_asn: 65000
+
+nodes:
+  - name: rsvp-vmx1
+    mgmt: 10.39.0.201
+    rid: 1.1.1.1
+    rid6: fec0:0:0:1111::1
+    # sid: 401
+    # sid6: 601
+    iso: 49.0001.0010.0100.1001.00
+    rsvp: True
+
+  - name: rsvp-vmx2
+    mgmt: 10.39.0.202
+    rid: 2.2.2.2
+    rid6: fec0:0:0:1111::2
+    # sid: 402
+    # sid6: 602
+    iso: 49.0001.0010.0100.1002.00
+    rsvp: True
+
+  - name: rsvp-vmx3
+    mgmt: 10.39.0.203
+    rid: 3.3.3.3
+    rid6: fec0:0:0:1111::3
+    # sid: 403
+    # sid6: 603
+    iso: 49.0001.0010.0100.1003.00
+    rsvp: True
+
+  - name: rsvp-vmx4
+    mgmt: 10.39.0.204
+    rid: 4.4.4.4
+    rid6: fec0:0:0:1111::4
+    # sid: 404
+    # sid6: 604
+    iso: 49.0001.0010.0100.1004.00
+    rsvp: True
+
+  - name: rsvp-vmx5
+    mgmt: 10.39.0.205
+    rid: 5.5.5.5
+    rid6: fec0:0:0:1111::5
+    # sid: 405
+    # sid6: 605
+    iso: 49.0001.0010.0100.1005.00
+    rsvp: True
+
+  - name: rsvp-vmx6
+    mgmt: 10.39.0.206
+    rid: 6.6.6.6
+    rid6: fec0:0:0:1111::6
+    # sid: 406
+    # sid6: 606
+    iso: 49.0001.0010.0100.1006.00
+    rsvp: True
+
+  - name: rsvp-vmx7
+    mgmt: 10.39.0.207
+    rid: 7.7.7.7
+    rid6: fec0:0:0:1111::7
+    # sid: 407
+    # sid6: 607
+    iso: 49.0001.0010.0100.1007.00
+    rsvp: True
+
+
+links:
+  - {left: rsvp-vmx1, left_port: ge-0/0/0, left_ip: 10.0.12.1,
+      right: rsvp-vmx2, right_port: ge-0/0/0, right_ip: 10.0.12.2, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+
+  - {left: rsvp-vmx2, left_port: ge-0/0/1, left_ip: 10.0.23.2,
+      right: rsvp-vmx3, right_port: ge-0/0/0, right_ip: 10.0.23.3, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+
+  - {left: rsvp-vmx3, left_port: ge-0/0/1, left_ip: 10.0.36.3,
+      right: rsvp-vmx6, right_port: ge-0/0/0, right_ip: 10.0.36.6, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+
+  - {left: rsvp-vmx2, left_port: ge-0/0/2, left_ip: 10.0.24.2,
+      right: rsvp-vmx4, right_port: ge-0/0/0, right_ip: 10.0.24.4, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+
+  - {left: rsvp-vmx4, left_port: ge-0/0/1, left_ip: 10.0.45.4,
+      right: rsvp-vmx5, right_port: ge-0/0/0, right_ip: 10.0.45.5, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+
+  - {left: rsvp-vmx5, left_port: ge-0/0/1, left_ip: 10.0.56.5,
+      right: rsvp-vmx6, right_port: ge-0/0/1, right_ip: 10.0.56.6, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+
+  - {left: rsvp-vmx6, left_port: ge-0/0/2, left_ip: 10.0.67.6,
+      right: rsvp-vmx7, right_port: ge-0/0/0, right_ip: 10.0.67.7, 
+      mask: 24, cost: 1000, mpls: True, iso: True }
+
+bgp:
+ rr: [3.3.3.3]
+ clients: [1.1.1.1, 7.7.7.7]
+ af:
+   - inet
+  #  - inet6
+   - inet-vpn
+
+#isis:
+#  network: p2p

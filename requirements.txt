@@ -1,7 +1,7 @@
-ansible
-junos-eznc
-junos-netconify
-napalm-ansible
-PyVmomi
-jinja2-cli
-jxmlease
+ansible==2.9.1
+junos-eznc==2.3.0
+junos-netconify==1.0.2
+napalm-ansible==1.0.0
+pyvmomi==6.7.3
+jinja2-cli==0.7.0
+jxmlease==1.0.1

@@ -1,0 +1,8 @@
+---
+#ansible_connection: local
+model: core-model-nessus.yml
+topo_dir: files/nessus
+config_dir: "{{ topo_dir }}/config"
+tasks_dir: "{{ topo_dir }}/tasks"
+dryrun: True
+ova_ver: 17.3R3-S7.2
