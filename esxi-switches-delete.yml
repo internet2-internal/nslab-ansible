@@ -1,0 +1,20 @@
+- name: Delete internode vswitches
+  hosts: "{{ variable_hosts }}"
+  serial: 1
+  tags: delete_switches
+  gather_facts: no
+  vars_files: 
+    - group_vars/vmware
+    - switch-list-input.yml
+  tasks:
+  - name: Delete the vswitch
+    vmware_vswitch:
+      hostname: "{{ esxi_hostname }}"
+      username: "{{ esxi_username }}"
+      password: "{{ esxi_password }}"
+      esxi_hostname: "{{ esxi_hostname }}"
+      validate_certs: False
+      switch_name: "{{ item }}"
+      state: absent
+    loop: "{{ switches }}"
+    delegate_to: localhost
